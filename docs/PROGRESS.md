@@ -29,3 +29,9 @@
 - **Files created/changed:** `src/lib/agents/mastermind.ts`, `src/lib/agents/workhorse.ts`, `src/lib/agents/devils-advocate.ts`, `src/lib/agents/index.ts`, `src/lib/llm/gemini.ts`, `docs/PROGRESS.md`.
 - **Verification (Part A):** Live end-to-end agent test against Gemini passed (`MASTERMIND_OK tasks=4`, `WORKHORSE_OK schedule=6 budget=4 checklist=5`, `DEVILS_ADVOCATE_OK verdict=revise issues=4`), then deleted.
 - **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–4 intact.
+
+## Step 6 - Orchestrator Loop
+- **Built:** Implemented `runPlanningLoop` in `src/lib/orchestrator/` (`run-planning.ts`, `index.ts`). Coordinates Mastermind -> Workhorse -> Deterministic Validators -> Devil's Advocate with up to 3 revision rounds (`DEFAULT_MAX_REVISION_ROUNDS = 3`), a 50s default time budget (`DEFAULT_TIME_BUDGET_MS = 50_000`), `AbortSignal` support, live `AgentEvent` callbacks, and `FinalResult` with unresolved issue flagging when cap or time budget is reached.
+- **Files created/changed:** `src/lib/orchestrator/run-planning.ts`, `src/lib/orchestrator/index.ts`, `docs/PROGRESS.md`.
+- **Verification (Part A):** Live orchestrator test ran 3 rounds (initial + 2 revisions, `maxRevisionRounds: 2`), emitted 27 ordered `AgentEvent`s from `run_started` through `revision_started` to `final_plan`, respected the round cap, and flagged `unresolved=1` (`ORCHESTRATOR_OK rounds=3 events=27 passed=false unresolved=1`), then deleted.
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–5 intact.
