@@ -13,6 +13,12 @@ export function AppShell({ children, headerAction }: AppShellProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-dvh flex flex-col overflow-x-clip">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-indigo-600 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         {/* Subtle ambient background */}
         <div
           aria-hidden="true"
@@ -32,7 +38,10 @@ export function AppShell({ children, headerAction }: AppShellProps) {
         </header>
 
         {/* Main stage */}
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10">
+        <main
+          id="main-content"
+          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10"
+        >
           {children}
         </main>
       </div>

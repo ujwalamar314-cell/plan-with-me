@@ -53,3 +53,27 @@
 - **Files created/changed:** `src/components/EventInputForm.tsx`, `src/components/PlannerWorkspace.tsx`, `src/app/page.tsx`, `docs/PROGRESS.md`.
 - **Verification (Part A):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed; dev server rendered all 4 form inputs, currency selector, and submit button (`HAS_FIELDS=True`).
 - **Regression (Part B):** `POST /api/plan` validation (`API400=400`) and Steps 1–8 intact.
+
+## Step 10 - Live Agent Stage
+- **Built:** Implemented `usePlanRun` streaming SSE hook (`src/components/usePlanRun.ts`), `AgentStage` live visualizer (`src/components/AgentStage.tsx`), and integrated both into `PlannerWorkspace` (`src/components/PlannerWorkspace.tsx`). Features 3 connected agent nodes with identity colors/pulsing states, animated forward & return work-pass indicators, round badge, live validator check pills, animated Devil's Advocate issue chips that resolve across rounds, compact `aria-live="polite"` activity feed, and stop/retry controls.
+- **Files created/changed:** `src/components/usePlanRun.ts`, `src/components/AgentStage.tsx`, `src/components/PlannerWorkspace.tsx`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed; live dev server served `/` (`HOME_HTTP=200`) and streamed a full `/api/plan` run to `final_plan` (`SSE_FINAL=True`). (Interactive browser subagent was stopped per user takeover; no screenshots taken.)
+- **Regression (Part B):** Steps 1–9 intact; `EventInputForm` and `POST /api/plan` unchanged and verified.
+
+## Step 11 - Result View
+- **Built:** Implemented `ResultView` (`src/components/ResultView.tsx`) and `formatPlanAsMarkdown` (`src/lib/export-plan.ts`), wired into `PlannerWorkspace` (`src/components/PlannerWorkspace.tsx`). Includes animated Schedule vertical timeline, animated SVG Budget donut chart with hover breakdown, animated numbers, and total/remaining check, grouped Checklist with animated tick interactions and live progress ring, compact "Checked by Devil's Advocate" audit summary with unresolved issue callouts, and Copy / Download `.md` / Plan another event actions.
+- **Files created/changed:** `src/lib/export-plan.ts`, `src/components/ResultView.tsx`, `src/components/PlannerWorkspace.tsx`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint` (0 warnings, 0 errors), and `npm run build` passed; live `/api/plan` run returned a complete `FinalResult` (`RESULT_OK slots=6 budget_sum=600 checklist=7 rounds=2`) matching the requested budget.
+- **Regression (Part B):** Steps 1–10 intact; form, SSE stream, and AgentStage build and run cleanly.
+
+## Step 12 - Cross-Element Sync
+- **Built:** Unified `checkedIds` and `toggleChecklistItem` into `usePlanRun` (`src/components/usePlanRun.ts`) as the single source of truth alongside run state, `trackedIssues`, `validatorChecks`, and `finalResult`. Added bidirectional hover and click-to-pin cross-highlighting across Schedule slots, Budget donut/rows, and Checklist items in `ResultView` (`src/components/ResultView.tsx`), plus live schedule-slot task-readiness counters (`done/total`) and summary-bar readiness counts that update instantaneously on tick and clear together on reset.
+- **Files created/changed:** `src/components/usePlanRun.ts`, `src/components/ResultView.tsx`, `src/components/PlannerWorkspace.tsx`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint` (0 errors, 0 warnings), and `npm run build` passed.
+- **Regression (Part B):** Steps 1–11 intact; all components read from `usePlanRun` without duplicated state.
+
+## Step 13 - Polish, Responsiveness, Accessibility, Performance
+- **Built:** Added keyboard-focusable `<button>` triggers with `onFocus`/`onBlur` and `aria-pressed` on Schedule slots and Budget rows in `ResultView` (`src/components/ResultView.tsx`), skip-to-content link and `#main-content` target in `AppShell` (`src/components/AppShell.tsx`), `aria-busy` on `AgentStage` (`src/components/AgentStage.tsx`), `next/dynamic` lazy loading for `ResultView` in `PlannerWorkspace` (`src/components/PlannerWorkspace.tsx`), and Open Graph metadata in `src/app/layout.tsx`.
+- **Files created/changed:** `src/app/layout.tsx`, `src/components/AppShell.tsx`, `src/components/PlannerWorkspace.tsx`, `src/components/AgentStage.tsx`, `src/components/ResultView.tsx`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint` (0 errors, 0 warnings), and `npm run build` passed; `next start` served `/` with verified `<title>plan-with-me</title>`, `og:title`, `Skip to content`, `icon.svg`, and `apple-icon.png` (`TITLE=True OG=True SKIP=True ICON=True APPLE=True`).
+- **Regression (Part B):** Steps 1–12 intact; all routes build and serve cleanly.

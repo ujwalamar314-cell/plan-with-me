@@ -27,6 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "plan-with-me",
   description: "AI Event Planner powered by three collaborating agents.",
+  openGraph: {
+    title: "plan-with-me",
+    description: "AI Event Planner powered by three collaborating agents.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
