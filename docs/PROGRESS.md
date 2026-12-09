@@ -123,3 +123,12 @@
   - Keyboard navigation (`Tab` through all fields, currency `<select>`, buttons), checklist toggle (updating progress ring, summary bar, and schedule slot readiness), schedule pin-highlight + `Clear highlight`, `Copy plan` -> `Copied`, and `Plan another event` reset all passed with **0 console errors**.
   - Minor observation noted on `390x844` mobile result view: sticky top-left icon sits near the `Workshop` / `Edit` summary row when scrolled to the top (kept unchanged per no-visual-change instruction).
 - **Files created/changed:** `docs/ui-baseline/*`, `src/app/globals.css`, `src/components/Logo.tsx`, `src/components/AppShell.tsx`, `src/components/EventInputForm.tsx`, `src/components/AgentStage.tsx`, `src/components/ResultView.tsx`, `docs/PROGRESS.md`.
+
+## Final Release Pass (Full Audit & README)
+- **Fixes:** Fixed Schedule timeline dot left-edge clipping and `390x844` mobile Page 1 overflow/scroll boundary handling in `src/components/ResultView.tsx`.
+- **README & Screenshots:** Saved all 9 user-provided screenshots into `docs/screenshots/` and rewrote `README.md` with problem statement, 9-step visual guide, Mermaid architecture diagram, tech stack, local setup, real Part 1 test/accessibility numbers, Vercel deploy steps, structure, limitations, and credits.
+- **Audit Results (Part 1):**
+  - Clean install (`Remove-Item node_modules, .next` + `npm ci`): 356 packages, 0 vulnerabilities; `npm run lint` (0 errors, 0 warnings); `npx tsc --noEmit` (0 errors); `npm run build` (7 static pages + `/api/plan` dynamic route).
+  - 3 diverse live production runs (`next start -p 3086`): `Workshop` (`rounds=3`, `budget=500/500`, `unresolved=0`), `College Fest` (`rounds=2`, `budget=5000/5000`, `unresolved=3`), `Birthday Party` (`rounds=2`, `budget=150/150`, `unresolved=0`).
+  - Failure modes & security: 5 invalid inputs (`400`), mid-run abort, `Stop` -> `Retry`, 9 client JS chunks + SSE streams + git history scanned for `GEMINI_API_KEY` / `AQ.Ab8RN6` (0 leaks), `.env.example` names only.
+  - UI & responsiveness: `1440x900`, `768x1024`, `390x844` tested with 0 console errors.
