@@ -1,0 +1,645 @@
+==============================================================================
+PROMPTWARS x SYNTAX SQUAD - THE AGENT TRIO (AI EVENT PLANNER)
+MASTER PROMPT FILE FOR GOOGLE ANTIGRAVITY
+==============================================================================
+
+PROJECT NAME: plan-with-me
+Use this exact name for the project folder, the package.json "name", the
+README title, the page title and the product name shown in the app header.
+
+This file lives in the project root as PROMPT.txt. It is the single source of
+truth for this project. Re-read it whenever the rules below tell you to.
+
+
+==============================================================================
+PART 1 - PROBLEM STATEMENT (VERBATIM)
+==============================================================================
+
+Problem Statement: The Agent Trio (AI Event Planner)
+
+Organising an event, whether it's a college fest, workshop or birthday party,
+means deciding the schedule, splitting a limited budget and keeping track of
+many small tasks. Doing this by hand takes time, and problems like
+overspending, clashing timings or forgotten items often show up too late. A
+single AI can draft a plan quickly, but it may not catch its own mistakes.
+
+Your challenge is to build and deploy an AI Event Planner web app where the
+user enters the event type, date, budget and number of guests, and three AI
+agents work as a team to create a schedule, budget split and checklist:
+
+  - Mastermind: breaks the task into steps and assigns them
+  - Workhorse: completes each step
+  - Devil's Advocate: checks for mistakes and risks, and sends work back to
+    be fixed
+
+The goal is a plan that is practical, checked and ready to use.
+
+
+==============================================================================
+PART 2 - OPERATING PROTOCOL (MANDATORY, APPLIES TO EVERY STEP)
+==============================================================================
+
+You are building this project inside this workspace. PROMPT.txt is NOT
+uploaded to you as a one-time attachment. It is a file in the project, and you
+must keep going back to it. Follow this protocol without exception.
+
+RULE 1 - RE-READ THIS FILE BEFORE EVERY STEP.
+  Before starting any step, open PROMPT.txt and read Part 2 (this protocol) and
+  Part 3 in full again. Do not rely on memory of what it said earlier.
+
+RULE 2 - READ THE NEXT STEP PROPERLY, THEN PROCEED.
+  Before you write any code for a step, read that step's entire section
+  (Goal, Tasks, Constraints, Verification). Restate in one or two lines what
+  the step requires. Only then begin. Never skim. Never merge steps. Never
+  skip ahead. Never start step N+1 until step N is verified.
+
+RULE 3 - VERIFY AFTER EVERY STEP (TWO PARTS, BOTH REQUIRED).
+  A) VERIFY WHAT YOU JUST DID.
+     Run the step's Verification list. Actually run the code: build, lint,
+     type-check, start the dev server, call the endpoint, load the page. Do not
+     claim success from reading your own code. Fix every failure before moving
+     on.
+  B) VERIFY WHAT YOU DID PREVIOUSLY IS STILL INTACT.
+     Re-check every earlier step's deliverables: files still exist, exports
+     still resolve, earlier features still work, nothing was overwritten,
+     renamed, or broken by this step. Run the full type-check and build again.
+     Re-run any earlier checks that this step could have affected. If anything
+     regressed, fix it immediately, before proceeding.
+
+RULE 4 - KEEP A PROGRESS LOG.
+  Maintain docs/PROGRESS.md. After each step, append: step number, what was
+  built, files created or changed, verification result for part A, regression
+  result for part B. Before starting the next step, read this log together
+  with PROMPT.txt so you know exactly what exists.
+
+RULE 5 - NO DEMO DATA. EVER.
+  Do not add sample events, seed data, mock responses, fake plans, hardcoded
+  example outputs, lorem ipsum, fake agent messages, fake loading results, or
+  prefilled form values that pretend to be real. Every piece of data shown in
+  the UI must come from real user input or a real agent run. Empty states are
+  allowed only as clean, minimal UI (no invented content). The only
+  hardcoded text allowed is genuine UI labels and the agents' real system
+  prompts.
+
+RULE 6 - NO BLOAT.
+  No unnecessary placeholders, no filler copy, no marketing paragraphs, no
+  explanatory walls of text, no TODO stubs, no dead code, no unused files, no
+  unused dependencies, no commented-out code. Every file and line must have a
+  purpose.
+
+RULE 7 - NEVER SILENTLY DEVIATE.
+  If something in this file is impossible or ambiguous, state the problem,
+  pick the closest sensible option, and record the decision in
+  docs/PROGRESS.md. Do not quietly change the requirements.
+
+RULE 8 - SECRETS.
+  API keys live only in environment variables, only on the server. Never in
+  client code, never committed, never logged. Provide .env.example with
+  variable names only (no values).
+
+
+==============================================================================
+PART 3 - THE BUILD, STEP BY STEP
+==============================================================================
+
+TECH DECISIONS (fixed unless Rule 7 forces a change):
+  - Next.js (App Router) + TypeScript (strict mode)
+  - Tailwind CSS for styling
+  - Framer Motion for animation
+  - Zod for runtime schema validation
+  - LLM provider: Gemini API, called server-side only, key from env var
+    GEMINI_API_KEY, model name from env var GEMINI_MODEL. Keep the LLM call
+    behind one small adapter so the provider can be swapped later.
+  - Streaming progress from server to browser via Server-Sent Events (SSE) or
+    a streamed response.
+  - Deploy target: Vercel.
+
+
+------------------------------------------------------------------------------
+STEP 1 - PROJECT SCAFFOLD
+------------------------------------------------------------------------------
+Goal: A clean, building, empty-but-correct Next.js project.
+
+Tasks:
+  1. Initialise Next.js named "plan-with-me" (App Router, TypeScript,
+     Tailwind, ESLint, src/ dir). Folder and package.json name: plan-with-me.
+  2. Install only what is needed: framer-motion, zod, and the Google
+     generative AI SDK (or use plain fetch to the Gemini REST API - pick one
+     and stay consistent).
+  3. Enable TypeScript strict mode.
+  4. Create this folder layout:
+       src/app/                 (pages, layout, api routes)
+       src/components/          (UI components)
+       src/lib/agents/          (agent prompts and agent runners)
+       src/lib/llm/             (LLM adapter)
+       src/lib/validators/      (deterministic checks)
+       src/lib/schemas/         (zod schemas and types)
+       src/lib/orchestrator/    (the loop)
+       docs/PROGRESS.md
+  5. Create .env.example with GEMINI_API_KEY and GEMINI_MODEL (names only).
+  6. Make sure .env.local is git-ignored.
+  7. Replace the default Next.js starter page with a minimal blank page.
+     Remove all starter boilerplate, logos and default styles.
+
+Constraints: No UI design yet. No placeholder content.
+
+Verification:
+  A) npm run build passes. npm run lint passes. Dev server starts and the
+     blank page loads with no console errors.
+  B) (First step - confirm PROMPT.txt and docs/PROGRESS.md exist.)
+
+
+------------------------------------------------------------------------------
+STEP 2 - DATA CONTRACTS
+------------------------------------------------------------------------------
+Goal: Every piece of data flowing through the app has one strict schema.
+
+Tasks (all in src/lib/schemas/):
+  1. EventInput: eventType (string, required), date (valid date, must not be in
+     the past), budget (positive number), currency (string code), guests
+     (positive integer). Validation messages must be short.
+  2. Task and TaskPlan (Mastermind output): list of steps, each with id, title,
+     short instruction, and which deliverable it feeds (schedule, budget,
+     checklist).
+  3. Schedule: ordered time slots, each with id, start time, end time, title,
+     optional note. All times in 24h "HH:MM".
+  4. Budget: categories, each with id, name, amount, and percentage. Include
+     total and currency.
+  5. Checklist: items, each with id, text, category, priority (high/medium/low),
+     and an optional link to a schedule slot id or budget category id.
+  6. Plan: { schedule, budget, checklist }.
+  7. Critique (Devil's Advocate output): verdict (approve | revise), a list of
+     issues, each with id, severity (critical/major/minor), deliverable
+     affected, the problem, and a concrete fix instruction.
+  8. AgentEvent: the streamed event type sent to the browser. Variants: run
+     started, agent started (which agent, which round), agent message (short
+     summary), validator result, plan draft, critique, revision started, final
+     plan, error. Include a timestamp and round number.
+  9. Export inferred TypeScript types from the zod schemas. Do not hand-write
+     duplicate types.
+
+Constraints: No sample objects. Schemas and types only.
+
+Verification:
+  A) Type-check passes. Write and run a throwaway check (then delete it) proving
+     that invalid input (past date, negative budget, zero guests) is rejected
+     and structurally valid input passes.
+  B) Step 1 build, lint and dev server still work.
+
+
+------------------------------------------------------------------------------
+STEP 3 - LLM ADAPTER
+------------------------------------------------------------------------------
+Goal: One reliable function the agents use to talk to the model.
+
+Tasks (src/lib/llm/):
+  1. Create a function that takes a system prompt, a user message, and a zod
+     schema, calls the Gemini API server-side, and returns parsed, validated
+     data typed by that schema.
+  2. Request JSON output from the model. Strip any code fences before parsing.
+  3. If parsing or validation fails, retry up to 2 times, passing the
+     validation error back to the model so it can correct itself.
+  4. Add a request timeout and clear typed errors (missing key, network
+     failure, rate limit, invalid output after retries).
+  5. Read the API key and model from env vars. If the key is missing, fail with
+     a clear server-side error. Never expose the key.
+
+Constraints: No mock mode. No fake responses.
+
+Verification:
+  A) With a real key in .env.local, call the adapter with a trivial schema and
+     confirm a validated object comes back. Confirm the missing-key path gives
+     a clean error. If no key is available yet, STOP and ask the user to
+     provide one - do not fake it.
+  B) Steps 1-2 deliverables intact; build and lint pass.
+
+
+------------------------------------------------------------------------------
+STEP 4 - DETERMINISTIC VALIDATORS
+------------------------------------------------------------------------------
+Goal: Code-based checks that catch mistakes the model cannot be trusted to
+catch. These feed the Devil's Advocate as hard evidence.
+
+Tasks (src/lib/validators/):
+  1. Budget validator:
+       - category amounts sum exactly to the user's budget (allow rounding
+         tolerance of at most one currency unit)
+       - no negative or zero category
+       - percentages sum to 100 (within tolerance)
+       - flag any single category above a sensible share of total
+  2. Schedule validator:
+       - start before end for every slot
+       - no overlapping slots
+       - slots sorted chronologically
+       - flag gaps larger than a threshold and slots with unrealistic length
+       - total span fits within a realistic single-day window unless the event
+         type clearly needs more
+  3. Checklist validator:
+       - no duplicate items
+       - every schedule slot and every budget category is referenced by at
+         least one checklist item or explicitly covered
+       - at least one high-priority item exists
+  4. Cross-checks:
+       - guest count is reflected where it matters (food, seating, venue
+         related budget lines and checklist items exist)
+       - every deliverable exists and is non-empty
+  5. Each validator returns a structured list of issues using the same issue
+     shape as the Critique schema (severity, deliverable, problem, fix).
+  6. One function runs all validators on a Plan and returns the combined
+     issues.
+
+Constraints: Pure functions. No LLM calls. No sample plans in the code.
+
+Verification:
+  A) Write temporary tests that build plans programmatically (inside the test
+     only) with an overlap, a bad budget sum, and a missing item, and confirm
+     each is caught. Confirm a correct plan yields no issues. Then delete or
+     keep tests under a tests/ folder, but never ship them as demo data in the
+     app.
+  B) Steps 1-3 intact; build, lint, type-check pass.
+
+
+------------------------------------------------------------------------------
+STEP 5 - AGENT PROMPTS AND RUNNERS
+------------------------------------------------------------------------------
+Goal: Three distinct agents, each with a sharp role and a strict output schema.
+
+Tasks (src/lib/agents/):
+  1. MASTERMIND
+       - Input: the EventInput.
+       - Output: a TaskPlan. It breaks the work into clear steps and assigns
+         each step to the Workhorse, mapped to schedule, budget or checklist.
+       - It must tailor the steps to the event type, date (weekday, season,
+         lead time before the event), guest count and budget size.
+       - After a critique, Mastermind may revise the task plan if the critique
+         shows the plan itself was flawed.
+  2. WORKHORSE
+       - Input: EventInput, the TaskPlan, and (on later rounds) the previous
+         draft plus the list of issues to fix.
+       - Output: a complete Plan (schedule, budget, checklist).
+       - It must execute each assigned step, keep schedule/budget/checklist
+         consistent with each other, and fix every listed issue when
+         revising, without breaking things that were already fine.
+  3. DEVIL'S ADVOCATE
+       - Input: EventInput, the Plan, and the validator issues from Step 4.
+       - Output: a Critique.
+       - It must be adversarial and specific. It must look for: overspending
+         and unrealistic costs, clashing or impossible timings, forgotten
+         items, missing safety/permit/backup concerns, mismatch with guest
+         count, and mismatch with the date.
+       - It must include every validator issue (they are facts, not opinions)
+         and add its own risks.
+       - It must not rubber-stamp. In the first round it must find at least one
+         real issue unless the plan is demonstrably flawless against the
+         validators and its own review. Approve only when no critical or major
+         issues remain.
+  4. Write each agent's system prompt as a constant in its own file. Prompts
+     must be concise, role-specific and demand JSON matching the schema.
+  5. Each runner calls the LLM adapter with the right schema and returns typed
+     output.
+
+Constraints: No fake outputs. No hardcoded plans. Prompts contain instructions
+only, not example event data.
+
+Verification:
+  A) Run each agent for real against a real EventInput typed in a test script
+     (not stored in the app). Confirm Mastermind returns a valid TaskPlan,
+     Workhorse a valid Plan, Devil's Advocate a valid Critique that actually
+     references real problems.
+  B) Steps 1-4 intact; build, lint, type-check pass.
+
+
+------------------------------------------------------------------------------
+STEP 6 - ORCHESTRATOR LOOP
+------------------------------------------------------------------------------
+Goal: The Agent Trio actually working as a team with a real review loop.
+
+Tasks (src/lib/orchestrator/):
+  1. Flow:
+       a. Mastermind produces the TaskPlan.
+       b. Workhorse produces a Plan.
+       c. Run deterministic validators on the Plan.
+       d. Devil's Advocate critiques the Plan using validator output.
+       e. If verdict is "revise" and rounds remain, send the issues back to the
+          Workhorse (and to the Mastermind if the critique says the task plan
+          was flawed), then repeat from c.
+       f. If verdict is "approve" AND validators report no critical or major
+          issues, finish.
+  2. Maximum 3 revision rounds. If the cap is reached with issues left, finish
+     anyway but return the remaining issues clearly flagged as unresolved.
+     Never loop forever.
+  3. The final result must include: the final Plan, the round count, the full
+     history of critiques, and any unresolved issues.
+  4. The orchestrator must emit AgentEvents (from Step 2) at every transition
+     through a callback, so the API can stream them live.
+  5. Track and enforce an overall time budget so the run finishes inside the
+     hosting time limit. If time is nearly out, stop revising and return the
+     best plan with remaining issues flagged.
+
+Constraints: No simulated delays. No fake events. Events come from real work.
+
+Verification:
+  A) Run the full loop for real from a script. Confirm the event sequence is
+     correct, at least one revision round occurs when the Devil's Advocate or
+     validators find problems, the round cap works, and the final plan passes
+     the validators or has unresolved issues flagged.
+  B) Steps 1-5 intact; build, lint, type-check pass.
+
+
+------------------------------------------------------------------------------
+STEP 7 - API ROUTE (STREAMING)
+------------------------------------------------------------------------------
+Goal: A server endpoint the UI can call that streams the live run.
+
+Tasks:
+  1. Create a POST route in src/app/api/ that accepts EventInput.
+  2. Validate input with the zod schema. Reject invalid input with a short,
+     clear error.
+  3. Run the orchestrator and stream each AgentEvent to the client as it
+     happens (SSE or streamed newline-delimited JSON).
+  4. Send a final event with the completed result, or an error event. Always
+     close the stream cleanly.
+  5. Set the route's maxDuration appropriately for Vercel and make sure the
+     orchestrator's time budget from Step 6 is smaller than it.
+  6. Handle client disconnects without leaking work or crashing.
+  7. Never return stack traces or secrets to the client.
+
+Verification:
+  A) Call the endpoint with a real request (curl or script). Confirm events
+     arrive incrementally in order, invalid input is rejected, and a simulated
+     server error becomes a clean error event.
+  B) Steps 1-6 intact; build, lint, type-check pass.
+
+
+------------------------------------------------------------------------------
+STEP 8 - DESIGN SYSTEM AND APP SHELL
+------------------------------------------------------------------------------
+Goal: A distinctive, modern, elegant visual foundation. This is NOT a default
+template look.
+
+Design direction:
+  - Dark, refined theme with a deep background, subtle gradient depth and soft
+    glow accents. One strong accent colour plus one secondary. Consistent
+    glass or layered surfaces, generous spacing, rounded corners, crisp
+    typography.
+  - Pick one characterful display font and one clean body font (via
+    next/font). Establish a clear type scale.
+  - Define colours, spacing, radii, shadows, durations and easings as design
+    tokens (CSS variables / Tailwind config) so the whole app stays
+    consistent.
+  - Each agent gets its own identity: a distinct colour, icon and motion
+    style, used consistently everywhere (Mastermind, Workhorse, Devil's
+    Advocate).
+  - Subtle animated ambient background (slow drifting gradient or particles)
+    that never hurts readability or performance.
+  - Respect prefers-reduced-motion: reduce or disable heavy animation.
+
+Tasks:
+  1. Set up tokens, fonts, global styles and the app shell (header showing
+     the product name "plan-with-me" as a styled wordmark, main stage area).
+  2. Build reusable primitives: Button, Input, Card/Surface, Badge, Icon
+     wrapper, animated Number, and a shared motion config (shared variants,
+     durations, springs) used by every component.
+  3. Keep the header minimal. No hero paragraphs, no taglines beyond a few
+     words.
+  4. LOGO (3D, modern, elegant):
+       - Design one logo mark for plan-with-me with a 3D look: layered
+         gradients, soft highlights, depth shading and a subtle shadow or
+         glow, so it feels like a polished glossy/glass object, not a flat
+         icon. The concept should suggest planning and teamwork (for example
+         a calendar, checkmark or connected nodes that echo the three
+         agents). Use the app's accent colours from the design tokens.
+       - Build it as a clean, scalable SVG (hand-written SVG with gradients,
+         filters and masks) stored in the project, for example
+         src/components/Logo.tsx plus public/logo.svg. If an image-generation
+         tool is available you may use it to explore ideas, but the final
+         logo must be a crisp vector SVG that looks sharp at every size. No
+         blurry raster logos, no stock icons, no text-heavy designs.
+       - Pair the mark with the "plan-with-me" wordmark in the header. Give
+         the mark a gentle motion: a slow float or tilt, and a light
+         parallax or shine sweep on hover. Respect prefers-reduced-motion.
+       - FAVICON: use the exact same logo mark as the favicon. Provide
+         src/app/icon.svg (the mark, simplified if needed so it stays legible
+         at 16x16 and 32x32), src/app/favicon.ico, and an apple-touch-icon
+         (180x180 PNG). All three must be generated from the same mark so
+         the browser tab, the header and the home-screen icon match.
+       - Check the logo on dark and light browser tab backgrounds, and at
+         16, 32, 64, 180 and 512 pixel sizes.
+
+Constraints: Minimal text. No lorem ipsum. No stock descriptions. No
+placeholder cards.
+
+Verification:
+  A) Load the page and confirm theme, fonts, ambient background and primitives
+     render correctly at desktop and mobile widths with no console errors.
+     Confirm the 3D logo renders crisply in the header, animates smoothly,
+     and the same mark appears as the browser tab favicon.
+  B) Steps 1-7 intact; API still streams correctly; build, lint pass.
+
+
+------------------------------------------------------------------------------
+STEP 9 - INPUT EXPERIENCE
+------------------------------------------------------------------------------
+Goal: A slick, fast input form for the four required fields.
+
+Tasks:
+  1. Fields: event type, date, budget (with currency selector), number of
+     guests.
+  2. Event type: a text input with quick-select chips for common types (college
+     fest, workshop, birthday party, and a few others) - chips only fill the
+     field, they are not demo data. The user can type anything.
+  3. Date: an elegant date picker that blocks past dates.
+  4. Budget: formatted numeric input with live formatting. Currency selector
+     defaulting from the browser locale.
+  5. Guests: a numeric stepper with direct typing.
+  6. Live validation using the Step 2 zod schema. Errors appear inline, short,
+     animated. Submit stays disabled until valid.
+  7. Micro-interactions: focus glows, hover lifts, press feedback, animated
+     labels, animated submit button with loading state.
+  8. On submit, the form smoothly transitions out of the way (or compacts) as
+     the live run begins.
+  9. All fields start empty. No prefilled values.
+
+Verification:
+  A) Test every field: valid input, invalid input, past date, zero guests,
+     huge numbers, empty fields, keyboard-only use. Confirm validation matches
+     the server schema.
+  B) Steps 1-8 intact; build, lint pass; API route still works.
+
+
+------------------------------------------------------------------------------
+STEP 10 - LIVE AGENT STAGE
+------------------------------------------------------------------------------
+Goal: The visual centrepiece. The user watches the three agents work, review
+and fix, in real time.
+
+Tasks:
+  1. Build a client hook that calls the API route, reads the stream and
+     maintains run state (status, current agent, current round, event log,
+     latest plan draft, latest critique, final result, error).
+  2. Show the three agents as a connected visual (for example three nodes
+     linked by animated lines). The currently active agent is highlighted
+     with its identity colour and a pulsing/animated state. Animated "work
+     passes" visibly travel between agents: Mastermind -> Workhorse ->
+     Devil's Advocate, and back to Workhorse when work is sent back.
+  3. Show the round indicator and a compact, animated activity feed with one
+     short line per event (agent name, action, outcome). Lines come only from
+     real events.
+  4. Show Devil's Advocate issues as animated chips/cards with severity
+     colour, appearing as they are found, and visibly resolve (animated
+     strike/fade/check) when a later round fixes them.
+  5. Show validator results as small live indicators (budget sums, no
+     overlaps, coverage) that flip from failing to passing as rounds
+     progress.
+  6. Handle errors and cancellation gracefully with a clear short message and
+     a retry action. Provide a way to stop a run.
+  7. No fake progress bars. Any progress shown reflects real events.
+
+Constraints: Minimal words. Everything visual and animated. No long
+descriptions.
+
+Verification:
+  A) Run a real plan end to end in the browser. Confirm the stage updates live,
+     the agent highlight follows the real event order, issues appear and
+     resolve correctly, errors display properly, and stopping works.
+  B) Steps 1-9 intact (form still submits correctly, API unchanged); build,
+     lint pass.
+
+
+------------------------------------------------------------------------------
+STEP 11 - RESULT VIEW
+------------------------------------------------------------------------------
+Goal: The final plan presented so it is genuinely ready to use.
+
+Tasks:
+  1. Three linked sections: Schedule, Budget, Checklist.
+  2. Schedule: an animated vertical timeline of slots with times, clean
+     spacing, and smooth entry animation.
+  3. Budget: an animated donut or bar breakdown with category amounts and
+     percentages, animated number counting, total and remaining check, and
+     hover details.
+  4. Checklist: grouped by category and priority, animated tick interactions,
+     progress ring that updates as items are ticked (state in memory is fine;
+     if persisted, use localStorage keyed to the plan).
+  5. Show a compact "checked by Devil's Advocate" summary: rounds taken,
+     number of issues fixed, and any unresolved issues flagged clearly.
+  6. Actions: copy plan, download as a clean file (print-friendly PDF or
+     text/markdown), and "plan another event" (resets cleanly).
+  7. Everything must be generated from the real final plan. No static copy.
+
+Verification:
+  A) Check that every number matches the real plan: budget totals, percentages,
+     schedule order, checklist counts. Test tick interactions, copy, download
+     and reset.
+  B) Steps 1-10 intact; a full run from form to result works; build, lint
+     pass.
+
+
+------------------------------------------------------------------------------
+STEP 12 - CROSS-ELEMENT SYNC
+------------------------------------------------------------------------------
+Goal: Every element in the UI behaves as one connected system.
+
+Tasks:
+  1. One single source of truth for run state and plan state. No duplicated
+     state between components.
+  2. Hovering or selecting a schedule slot highlights its linked budget
+     category and checklist items (and vice versa) using the links from
+     Step 2.
+  3. Ticking a checklist item updates the progress ring, any related schedule
+     slot indicator and the summary instantly.
+  4. Agent stage, activity feed, issue chips and validator indicators must
+     always agree with each other and with the final result. No component may
+     show a state another contradicts.
+  5. All animations share the same motion tokens, timings and easings so
+     transitions feel coordinated. Elements entering together stagger
+     consistently.
+  6. Resetting or starting a new run clears every component together.
+
+Verification:
+  A) Exercise every cross-link and state change. Look for any moment where two
+     components disagree. Fix all of them.
+  B) Steps 1-11 intact; build, lint pass.
+
+
+------------------------------------------------------------------------------
+STEP 13 - POLISH, RESPONSIVENESS, ACCESSIBILITY, PERFORMANCE
+------------------------------------------------------------------------------
+Tasks:
+  1. Fully responsive from small phones to large desktops. No horizontal
+     scroll, no overlapping elements.
+  2. Keyboard navigation and visible focus states. Proper labels and ARIA for
+     inputs, status updates (live regions for the agent feed) and
+     interactive elements. Sufficient colour contrast.
+  3. Respect prefers-reduced-motion everywhere.
+  4. Performance: no layout jank, animations on transform/opacity, lazy load
+     heavy pieces, keep bundle lean, remove unused dependencies.
+  5. Empty, loading and error states are minimal, elegant and contain no
+     invented content.
+  6. Audit all visible text. Cut anything that is not essential. Remove any
+     leftover placeholder text, boilerplate or demo content.
+  7. Set page title ("plan-with-me"), basic meta tags, and confirm the 3D
+     logo favicon from Step 8 is wired in correctly (tab icon, apple touch
+     icon, Open Graph image if added) and is identical to the header logo.
+
+Verification:
+  A) Test at multiple viewport sizes, keyboard-only, reduced motion on, and a
+     throttled network. Run a Lighthouse-style check if available.
+  B) Steps 1-12 intact; build, lint pass.
+
+
+------------------------------------------------------------------------------
+STEP 14 - FULL REGRESSION PASS
+------------------------------------------------------------------------------
+Tasks:
+  1. Clean install (delete node_modules and lockfile-safe reinstall), then
+     build, lint and type-check.
+  2. Run at least three complete real runs with different event types, dates,
+     budgets and guest counts (for example a small workshop, a large college
+     fest, a tight-budget birthday). For each, confirm: valid plan, validators
+     pass or unresolved issues flagged, budget sums correct, no overlaps,
+     UI fully in sync.
+  3. Test failure modes: invalid input, missing API key, model returning bad
+     JSON, network drop mid-run, user stopping a run, double submit.
+  4. Search the codebase to prove there is no demo data, no mock data, no
+     lorem ipsum, no hardcoded plans, no console.log leftovers, no TODOs, no
+     unused files.
+  5. Walk back through Steps 1-13 one by one and confirm each deliverable
+     exists and works.
+
+Verification: Record results in docs/PROGRESS.md. Fix everything found.
+
+
+------------------------------------------------------------------------------
+STEP 15 - DEPLOYMENT
+------------------------------------------------------------------------------
+Tasks:
+  1. Prepare for Vercel: confirm build output, set maxDuration on the API
+     route, confirm env vars GEMINI_API_KEY and GEMINI_MODEL are documented in
+     .env.example.
+  2. Write a short README: what it is, how to run locally, env vars, how to
+     deploy. Keep it brief.
+  3. Provide the user exact deployment steps. If deployment needs the user's
+     account or key, stop and ask for it. Never invent credentials.
+  4. After deployment, test the live URL with a full real run and confirm
+     streaming works in production and no key is exposed in the client bundle
+     or network responses.
+
+Verification:
+  A) The live URL completes a full run. B) Re-run the regression checklist
+  from Step 14 against production behaviour.
+
+
+==============================================================================
+FINAL REMINDERS
+==============================================================================
+  - Re-read PROMPT.txt before every step. Read the next step fully, then
+    proceed.
+  - After every step: verify what you just built AND verify everything built
+    before it is still intact.
+  - Do not add demo data of any kind.
+  - Keep the UI elegant, modern, animated, minimal in words, and fully in
+    sync.
+  - If you are blocked (missing API key, account access), stop and ask. Do not
+    fake it.
+==============================================================================
