@@ -54,13 +54,16 @@ export function PlannerWorkspace() {
           />
         </AnimatePresence>
 
-        {hasRun && (
-          <AgentStage
-            state={state}
-            onStop={stopRun}
-            onRetry={handleRetry}
-          />
-        )}
+        <AnimatePresence mode="wait">
+          {hasRun && state.status !== "completed" && (
+            <AgentStage
+              key="agent-stage"
+              state={state}
+              onStop={stopRun}
+              onRetry={handleRetry}
+            />
+          )}
+        </AnimatePresence>
 
         {state.status === "completed" && state.finalResult && state.input && (
           <ResultView
