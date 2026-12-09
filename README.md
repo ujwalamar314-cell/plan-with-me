@@ -2,6 +2,7 @@
   <img src="public/logo.svg" alt="plan-with-me logo" width="72" height="72" />
   <h1>plan-with-me</h1>
   <p>An AI event planner where three specialized agents collaborate in real time to build, audit, and refine a practical event schedule, budget split, and checklist.</p>
+  <p><a href="https://plan-with-me-rho.vercel.app/">https://plan-with-me-rho.vercel.app/</a></p>
 </div>
 
 ## What it does
