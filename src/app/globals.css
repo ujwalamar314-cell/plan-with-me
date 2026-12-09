@@ -75,16 +75,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-snap-type: y proximity;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* Deep wine gradient field drift */
 @keyframes wine-field-drift {
   0%,
