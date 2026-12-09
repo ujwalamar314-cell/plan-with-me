@@ -35,3 +35,9 @@
 - **Files created/changed:** `src/lib/orchestrator/run-planning.ts`, `src/lib/orchestrator/index.ts`, `docs/PROGRESS.md`.
 - **Verification (Part A):** Live orchestrator test ran 3 rounds (initial + 2 revisions, `maxRevisionRounds: 2`), emitted 27 ordered `AgentEvent`s from `run_started` through `revision_started` to `final_plan`, respected the round cap, and flagged `unresolved=1` (`ORCHESTRATOR_OK rounds=3 events=27 passed=false unresolved=1`), then deleted.
 - **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–5 intact.
+
+## Step 7 - API Route (Streaming)
+- **Built:** Implemented `POST /api/plan` in `src/app/api/plan/route.ts` with Zod validation (`400` on invalid input), `maxDuration = 60` (exceeding the 50s orchestrator budget), live SSE streaming of `AgentEvent`s, client disconnect handling via `AbortController`, clean stream closure, and sanitized error events with no stack traces or secrets.
+- **Files created/changed:** `src/app/api/plan/route.ts`, `docs/PROGRESS.md`.
+- **Verification (Part A):** Live dev server test confirmed `400` rejection on past date (`date: Date cannot be in the past`), live incremental SSE stream of 27 events ending with `final_plan`, and clean `error` SSE event without secrets/stack traces when overriding `GEMINI_API_KEY` with an invalid key.
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; `/` returned `HTTP 200`; Steps 1–6 intact.
