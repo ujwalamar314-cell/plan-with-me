@@ -182,6 +182,7 @@ export function EventInputForm({
       >
         <Card
           tone="floating"
+          aria-label="Event summary"
           className="flex flex-wrap items-center justify-between gap-3 px-1 py-2"
         >
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white">
@@ -199,7 +200,12 @@ export function EventInputForm({
             </span>
           </div>
           {onEdit && (
-            <Button variant="ghost" size="sm" onClick={onEdit}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onEdit}
+              aria-label="Edit event details"
+            >
               Edit
             </Button>
           )}
@@ -254,6 +260,11 @@ export function EventInputForm({
               aria-invalid={
                 touched.eventType && fieldErrors.eventType ? true : undefined
               }
+              aria-describedby={
+                touched.eventType && fieldErrors.eventType
+                  ? "event-type-error"
+                  : undefined
+              }
               className={`h-10 w-full bg-transparent border-0 border-b text-sm text-white focus:outline-none transition-colors ${
                 touched.eventType && fieldErrors.eventType
                   ? "border-rose-400"
@@ -266,6 +277,7 @@ export function EventInputForm({
               {touched.eventType && fieldErrors.eventType && (
                 <motion.p
                   key="eventType-err"
+                  id="event-type-error"
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
@@ -309,6 +321,9 @@ export function EventInputForm({
                 aria-invalid={
                   touched.date && fieldErrors.date ? true : undefined
                 }
+                aria-describedby={
+                  touched.date && fieldErrors.date ? "date-error" : undefined
+                }
                 className={`h-10 w-full bg-transparent border-0 border-b text-sm focus:outline-none transition-colors [color-scheme:dark] ${
                   isDateActive ? "text-white" : "text-transparent"
                 } ${
@@ -323,6 +338,7 @@ export function EventInputForm({
                 {touched.date && fieldErrors.date && (
                   <motion.p
                     key="date-err"
+                    id="date-error"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
@@ -376,6 +392,11 @@ export function EventInputForm({
                   aria-invalid={
                     touched.guests && fieldErrors.guests ? true : undefined
                   }
+                  aria-describedby={
+                    touched.guests && fieldErrors.guests
+                      ? "guests-error"
+                      : undefined
+                  }
                   className="h-10 w-full bg-transparent tabular-nums text-sm text-white focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 />
                 <button
@@ -399,6 +420,7 @@ export function EventInputForm({
                 {touched.guests && fieldErrors.guests && (
                   <motion.p
                     key="guests-err"
+                    id="guests-error"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
@@ -451,6 +473,11 @@ export function EventInputForm({
                 aria-invalid={
                   touched.budget && fieldErrors.budget ? true : undefined
                 }
+                aria-describedby={
+                  touched.budget && fieldErrors.budget
+                    ? "budget-error"
+                    : undefined
+                }
                 className="h-10 w-full bg-transparent tabular-nums text-sm text-white focus:outline-none"
               />
               <label htmlFor="currency-select" className="sr-only">
@@ -481,6 +508,7 @@ export function EventInputForm({
               {touched.budget && fieldErrors.budget && (
                 <motion.p
                   key="budget-err"
+                  id="budget-error"
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}

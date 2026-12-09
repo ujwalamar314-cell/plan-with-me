@@ -113,14 +113,14 @@ select:-webkit-autofill:focus {
   caret-color: #ffffff;
 }
 
-/* Accessible focus ring (skip inputs/selects handled by underline) */
-:where(a, button, textarea, [tabindex]):focus-visible {
+/* Accessible focus ring (skip inputs handled by underline) */
+:where(a, button, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-secondary);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
 }
 
-input:focus-visible,
-select:focus-visible {
+input:focus-visible {
   outline: none;
 }
 

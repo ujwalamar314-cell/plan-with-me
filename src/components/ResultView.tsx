@@ -250,17 +250,17 @@ export function ResultView({
             <span className="tabular-nums text-xs text-white/80">
               {rounds} round{rounds === 1 ? "" : "s"}
             </span>
-            <span className="text-white/40">·</span>
+            <span aria-hidden="true" className="text-white/40">·</span>
             <span className="tabular-nums text-xs text-rose-200">
               {issuesFixedCount} fixed
             </span>
-            <span className="text-white/40">·</span>
+            <span aria-hidden="true" className="text-white/40">·</span>
             <span className="tabular-nums text-xs text-rose-300">
               {completedChecklistCount}/{plan.checklist.length} ready
             </span>
             {unresolvedIssues.length > 0 && (
               <>
-                <span className="text-white/40">·</span>
+                <span aria-hidden="true" className="text-white/40">·</span>
                 <span className="tabular-nums text-xs text-rose-300">
                   {unresolvedIssues.length} unresolved
                 </span>
@@ -281,6 +281,9 @@ export function ResultView({
             <Button variant="ghost" size="sm" onClick={handleCopy}>
               {copied ? "Copied" : "Copy plan"}
             </Button>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? "Plan copied to clipboard" : ""}
+            </span>
             <Button variant="ghost" size="sm" onClick={handleDownload}>
               Download .md
             </Button>
@@ -423,7 +426,10 @@ export function ResultView({
               <svg
                 viewBox="0 0 144 144"
                 className="h-40 w-40 -rotate-90"
-                aria-hidden="true"
+                role="img"
+                aria-label={`Budget breakdown: ${plan.budget.categories
+                  .map((c) => `${c.name} ${c.percentage}%`)
+                  .join(", ")}`}
               >
                 <circle
                   cx="72"
@@ -562,7 +568,8 @@ export function ResultView({
                 height="44"
                 viewBox="0 0 44 44"
                 className="-rotate-90"
-                aria-hidden="true"
+                role="img"
+                aria-label={`Checklist ${checklistProgress}% complete`}
               >
                 <circle
                   cx="22"

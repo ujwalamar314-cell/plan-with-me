@@ -98,7 +98,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
             <Badge variant={status === "completed" ? "success" : "primary"}>
               {currentRound > 0 ? `Round ${currentRound}` : "Initializing"}
             </Badge>
-            <span className="text-xs font-medium text-secondary">
+            <span aria-live="polite" className="text-xs font-medium text-secondary">
               {status === "running" && activeAgent
                 ? `${AGENT_IDENTITY[activeAgent].name} active`
                 : status === "completed"
@@ -137,6 +137,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
               return (
                 <div key={agent} className="relative flex items-center">
                   <motion.div
+                    aria-label={`${id.name}, ${id.role}: ${isActive ? "active" : "idle"}`}
                     animate={
                       isActive && !prefersReducedMotion
                         ? { scale: [1, 1.02, 1] }
@@ -239,6 +240,9 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                 key={check.name}
                 variant={check.passed ? "success" : "danger"}
               >
+                <span className="sr-only">
+                  {check.passed ? "Passed: " : "Failed: "}
+                </span>
                 <span aria-hidden="true">{check.passed ? "✓" : "!"}</span>
                 <span>{check.name}</span>
                 {!check.passed && (

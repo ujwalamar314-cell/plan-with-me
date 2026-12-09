@@ -52,7 +52,8 @@ export function AppShell({
         {/* Main stage */}
         <main
           id="main-content"
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10"
+          tabIndex={-1}
+          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10 focus:outline-none"
         >
           {children}
         </main>

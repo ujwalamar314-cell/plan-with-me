@@ -25,7 +25,11 @@ export function Logo({ size = 36, showWordmark = false }: LogoProps) {
   };
 
   return (
-    <div className="inline-flex items-center gap-3 select-none group">
+    <div
+      className="inline-flex items-center gap-3 select-none group"
+      role="img"
+      aria-label="plan-with-me"
+    >
       <motion.div
         className="relative shrink-0"
         style={{ width: size, height: size }}
