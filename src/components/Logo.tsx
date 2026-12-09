@@ -14,9 +14,6 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const ids = {
-    bgBase: `${uid}-bg-base`,
-    bgGlow: `${uid}-bg-glow`,
-    rim: `${uid}-rim`,
     ribbonLeft: `${uid}-ribbon-left`,
     ribbonRight: `${uid}-ribbon-right`,
     ribbonTop: `${uid}-ribbon-top`,
@@ -24,7 +21,6 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
     nodeMastermind: `${uid}-node-mastermind`,
     nodeWorkhorse: `${uid}-node-workhorse`,
     nodeAdvocate: `${uid}-node-advocate`,
-    glassSheen: `${uid}-glass-sheen`,
     shadow: `${uid}-shadow`,
   };
 
@@ -53,54 +49,18 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
         whileHover={
           prefersReducedMotion
             ? undefined
-            : { scale: 1.06, rotateY: 8, rotateX: -6 }
+            : { scale: 1.07, rotateY: 8, rotateX: -6 }
         }
       >
         <svg
           width={size}
           height={size}
-          viewBox="0 0 512 512"
+          viewBox="64 84 384 364"
           fill="none"
           aria-hidden="true"
-          className="block drop-shadow-[0_6px_18px_rgba(124,58,237,0.42)]"
+          className="block drop-shadow-[0_6px_16px_rgba(124,58,237,0.45)]"
         >
           <defs>
-            <linearGradient
-              id={ids.bgBase}
-              x1="64"
-              y1="32"
-              x2="448"
-              y2="480"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#1E1035" />
-              <stop offset="52%" stopColor="#110820" />
-              <stop offset="100%" stopColor="#07040D" />
-            </linearGradient>
-            <radialGradient
-              id={ids.bgGlow}
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(172 140) rotate(48) scale(340)"
-            >
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.46" />
-              <stop offset="55%" stopColor="#D946EF" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#07040D" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient
-              id={ids.rim}
-              x1="48"
-              y1="32"
-              x2="464"
-              y2="480"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.58" />
-              <stop offset="45%" stopColor="#A78BFA" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.38" />
-            </linearGradient>
             <linearGradient
               id={ids.ribbonLeft}
               x1="128"
@@ -163,17 +123,6 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               <stop offset="45%" stopColor="#E11D48" />
               <stop offset="100%" stopColor="#881337" />
             </radialGradient>
-            <linearGradient
-              id={ids.glassSheen}
-              x1="110"
-              y1="36"
-              x2="340"
-              y2="280"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-            </linearGradient>
             <filter
               id={ids.shadow}
               x="72"
@@ -185,138 +134,108 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
             >
               <feDropShadow
                 dx="0"
-                dy="18"
-                stdDeviation="16"
+                dy="14"
+                stdDeviation="12"
                 floodColor="#04010A"
-                floodOpacity="0.78"
+                floodOpacity="0.68"
               />
             </filter>
           </defs>
 
-          <rect
-            x="24"
-            y="24"
-            width="464"
-            height="464"
-            rx="116"
-            fill={`url(#${ids.bgBase})`}
-          />
-          <rect
-            x="24"
-            y="24"
-            width="464"
-            height="464"
-            rx="116"
-            fill={`url(#${ids.bgGlow})`}
-          />
-          <path
-            d="M140 24H372C436.065 24 488 75.935 488 140V196C396 154 218 148 24 226V140C24 75.935 75.935 24 140 24Z"
-            fill={`url(#${ids.glassSheen})`}
-          />
-          <rect
-            x="25.5"
-            y="25.5"
-            width="461"
-            height="461"
-            rx="114.5"
-            stroke={`url(#${ids.rim})`}
-            strokeWidth="3"
-          />
-
           <g filter={`url(#${ids.shadow})`}>
             <path
-              d="M148 164L364 164"
+              d="M132 152L380 152"
               stroke={`url(#${ids.ribbonTop})`}
-              strokeWidth="28"
+              strokeWidth="32"
               strokeLinecap="round"
             />
             <path
-              d="M148 164L256 362"
+              d="M132 152L256 380"
               stroke={`url(#${ids.ribbonLeft})`}
-              strokeWidth="28"
+              strokeWidth="32"
               strokeLinecap="round"
             />
             <path
-              d="M364 164L256 362"
+              d="M380 152L256 380"
               stroke={`url(#${ids.ribbonRight})`}
-              strokeWidth="28"
+              strokeWidth="32"
               strokeLinecap="round"
             />
             <path
-              d="M164 156L348 156"
+              d="M150 143L362 143"
               stroke="#FFFFFF"
-              strokeOpacity="0.32"
+              strokeOpacity="0.34"
               strokeWidth="5"
               strokeLinecap="round"
             />
             <path
-              d="M156 178L248 346"
+              d="M142 168L247 360"
               stroke="#FFFFFF"
-              strokeOpacity="0.22"
+              strokeOpacity="0.24"
               strokeWidth="4"
               strokeLinecap="round"
             />
             <circle
               cx="256"
               cy="236"
-              r="54"
+              r="58"
               fill="#0B0516"
-              fillOpacity="0.82"
+              fillOpacity="0.88"
               stroke="#D4AF37"
-              strokeOpacity="0.28"
-              strokeWidth="2.5"
+              strokeOpacity="0.36"
+              strokeWidth="3"
             />
             <path
-              d="M232 237L249 254L284 217"
+              d="M230 237L248 255L286 215"
               stroke={`url(#${ids.checkArc})`}
-              strokeWidth="14"
+              strokeWidth="15"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <circle
-              cx="148"
-              cy="164"
-              r="36"
+              cx="132"
+              cy="152"
+              r="40"
               fill={`url(#${ids.nodeMastermind})`}
             />
             <ellipse
-              cx="138"
-              cy="152"
-              rx="13"
-              ry="8"
-              transform="rotate(-25 138 152)"
+              cx="121"
+              cy="139"
+              rx="14"
+              ry="9"
+              transform="rotate(-25 121 139)"
               fill="#FFFFFF"
-              fillOpacity="0.48"
+              fillOpacity="0.52"
             />
             <circle
-              cx="364"
-              cy="164"
-              r="36"
+              cx="380"
+              cy="152"
+              r="40"
               fill={`url(#${ids.nodeWorkhorse})`}
             />
             <ellipse
-              cx="354"
-              cy="152"
-              rx="13"
-              ry="8"
-              transform="rotate(-25 354 152)"
+              cx="369"
+              cy="139"
+              rx="14"
+              ry="9"
+              transform="rotate(-25 369 139)"
               fill="#FFFFFF"
-              fillOpacity="0.5"
+              fillOpacity="0.54"
             />
             <circle
               cx="256"
-              cy="362"
-              r="36"
+              cy="380"
+              r="40"
               fill={`url(#${ids.nodeAdvocate})`}
             />
             <ellipse
-              cx="246"
-              cy="350"
-              rx="13"
-              ry="8"
-              transform="rotate(-25 246 350)"
+              cx="245"
+              cy="367"
+              rx="14"
+              ry="9"
+              transform="rotate(-25 245 367)"
               fill="#FFFFFF"
-              fillOpacity="0.45"
+              fillOpacity="0.48"
             />
           </g>
         </svg>
@@ -324,7 +243,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
         {!prefersReducedMotion && (
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[24%] bg-gradient-to-r from-transparent via-violet-200/25 to-transparent opacity-0 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-violet-200/20 to-transparent opacity-0 group-hover:opacity-100"
             initial={false}
             transition={{ duration: 0.45, ease: MOTION_EASE }}
           />
