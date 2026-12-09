@@ -41,13 +41,14 @@ export interface RunMastermindOptions {
   input: EventInput;
   previousTaskPlan?: TaskPlan;
   issues?: CritiqueIssue[];
+  timeoutMs?: number;
   signal?: AbortSignal;
 }
 
 export async function runMastermind(
   options: RunMastermindOptions
 ): Promise<TaskPlan> {
-  const { input, previousTaskPlan, issues, signal } = options;
+  const { input, previousTaskPlan, issues, timeoutMs, signal } = options;
 
   const lines = [
     `Event Type: ${input.eventType}`,
@@ -75,6 +76,7 @@ export async function runMastermind(
     systemPrompt: MASTERMIND_SYSTEM_PROMPT,
     userMessage: lines.join("\n"),
     schema: TaskPlanSchema,
+    timeoutMs,
     signal,
   });
 }

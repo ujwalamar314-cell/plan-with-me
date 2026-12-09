@@ -3,6 +3,7 @@ import {
   runMastermind,
   runWorkhorse,
 } from "../agents";
+import { LLMError } from "../llm";
 import type {
   AgentEvent,
   Critique,
@@ -15,7 +16,7 @@ import type {
 import { validatePlan } from "../validators";
 
 export const DEFAULT_MAX_REVISION_ROUNDS = 3;
-export const DEFAULT_TIME_BUDGET_MS = 50_000;
+export const DEFAULT_TIME_BUDGET_MS = 52_000;
 const MIN_REMAINING_MS_FOR_REVISION = 10_000;
 
 export interface RunPlanningOptions {
@@ -28,6 +29,10 @@ export interface RunPlanningOptions {
 
 function nowIso(): string {
   return new Date().toISOString();
+}
+
+function isRecoverableTimeout(err: unknown): boolean {
+  return err instanceof LLMError && (err.code === "timeout" || err.code === "rate_limit");
 }
 
 export async function runPlanningLoop(
@@ -45,6 +50,8 @@ export async function runPlanningLoop(
   const emit = (event: AgentEvent) => {
     onEvent?.(event);
   };
+  const remainingTimeoutMs = () =>
+    Math.max(12_000, Math.min(35_000, timeBudgetMs - (Date.now() - startedAt) - 2_000));
 
   let round = 0;
 
@@ -65,7 +72,11 @@ export async function runPlanningLoop(
       agent: "mastermind",
     });
 
-    let taskPlan: TaskPlan = await runMastermind({ input, signal });
+    let taskPlan: TaskPlan = await runMastermind({
+      input,
+      timeoutMs: remainingTimeoutMs(),
+      signal,
+    });
 
     emit({
       type: "agent_message",
@@ -82,7 +93,12 @@ export async function runPlanningLoop(
       agent: "workhorse",
     });
 
-    let plan: Plan = await runWorkhorse({ input, taskPlan, signal });
+    let plan: Plan = await runWorkhorse({
+      input,
+      taskPlan,
+      timeoutMs: remainingTimeoutMs(),
+      signal,
+    });
 
     emit({
       type: "agent_message",
@@ -122,13 +138,23 @@ export async function runPlanningLoop(
         agent: "devils_advocate",
       });
 
-      const critique = await runDevilsAdvocate({
-        input,
-        plan,
-        validatorIssues: validation.issues,
-        round,
-        signal,
-      });
+      let critique: Critique;
+      try {
+        critique = await runDevilsAdvocate({
+          input,
+          plan,
+          validatorIssues: validation.issues,
+          round,
+          timeoutMs: remainingTimeoutMs(),
+          signal,
+        });
+      } catch (err) {
+        if (!signal?.aborted && isRecoverableTimeout(err)) {
+          unresolvedIssues = validation.issues;
+          break;
+        }
+        throw err;
+      }
 
       critiques.push(critique);
 
@@ -185,44 +211,55 @@ export async function runPlanningLoop(
         issueCount: critique.issues.length,
       });
 
-      if (critique.taskPlanFlawed) {
+      try {
+        if (critique.taskPlanFlawed) {
+          emit({
+            type: "agent_started",
+            timestamp: nowIso(),
+            round,
+            agent: "mastermind",
+          });
+
+          taskPlan = await runMastermind({
+            input,
+            previousTaskPlan: taskPlan,
+            issues: critique.issues,
+            timeoutMs: remainingTimeoutMs(),
+            signal,
+          });
+
+          emit({
+            type: "agent_message",
+            timestamp: nowIso(),
+            round,
+            agent: "mastermind",
+            summary: `Revised task plan (${taskPlan.tasks.length} tasks).`,
+          });
+        }
+
         emit({
           type: "agent_started",
           timestamp: nowIso(),
           round,
-          agent: "mastermind",
+          agent: "workhorse",
         });
 
-        taskPlan = await runMastermind({
+        plan = await runWorkhorse({
           input,
-          previousTaskPlan: taskPlan,
+          taskPlan,
+          previousPlan: plan,
           issues: critique.issues,
+          timeoutMs: remainingTimeoutMs(),
           signal,
         });
-
-        emit({
-          type: "agent_message",
-          timestamp: nowIso(),
-          round,
-          agent: "mastermind",
-          summary: `Revised task plan (${taskPlan.tasks.length} tasks).`,
-        });
+      } catch (err) {
+        if (!signal?.aborted && isRecoverableTimeout(err)) {
+          unresolvedIssues = critique.issues;
+          round -= 1;
+          break;
+        }
+        throw err;
       }
-
-      emit({
-        type: "agent_started",
-        timestamp: nowIso(),
-        round,
-        agent: "workhorse",
-      });
-
-      plan = await runWorkhorse({
-        input,
-        taskPlan,
-        previousPlan: plan,
-        issues: critique.issues,
-        signal,
-      });
 
       emit({
         type: "agent_message",
@@ -242,7 +279,7 @@ export async function runPlanningLoop(
 
     const result: FinalResult = {
       plan,
-      rounds: round,
+      rounds: Math.max(1, round),
       critiques,
       unresolvedIssues,
     };

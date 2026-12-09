@@ -41,13 +41,14 @@ export interface RunDevilsAdvocateOptions {
   plan: Plan;
   validatorIssues: CritiqueIssue[];
   round: number;
+  timeoutMs?: number;
   signal?: AbortSignal;
 }
 
 export async function runDevilsAdvocate(
   options: RunDevilsAdvocateOptions
 ): Promise<Critique> {
-  const { input, plan, validatorIssues, round, signal } = options;
+  const { input, plan, validatorIssues, round, timeoutMs, signal } = options;
 
   const userMessage = [
     `Round: ${round}`,
@@ -64,6 +65,7 @@ export async function runDevilsAdvocate(
     systemPrompt: DEVILS_ADVOCATE_SYSTEM_PROMPT,
     userMessage,
     schema: CritiqueSchema,
+    timeoutMs,
     signal,
   });
 

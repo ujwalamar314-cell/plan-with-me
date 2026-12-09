@@ -44,13 +44,14 @@ export interface RunWorkhorseOptions {
   taskPlan: TaskPlan;
   previousPlan?: Plan;
   issues?: CritiqueIssue[];
+  timeoutMs?: number;
   signal?: AbortSignal;
 }
 
 export async function runWorkhorse(
   options: RunWorkhorseOptions
 ): Promise<Plan> {
-  const { input, taskPlan, previousPlan, issues, signal } = options;
+  const { input, taskPlan, previousPlan, issues, timeoutMs, signal } = options;
 
   const lines = [
     `Event Input: ${JSON.stringify(input)}`,
@@ -74,6 +75,7 @@ export async function runWorkhorse(
     systemPrompt: WORKHORSE_SYSTEM_PROMPT,
     userMessage: lines.join("\n"),
     schema: PlanSchema,
+    timeoutMs,
     signal,
   });
 }
