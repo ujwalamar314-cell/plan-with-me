@@ -23,3 +23,9 @@
 - **Files created/changed:** `src/lib/validators/budget.ts`, `src/lib/validators/schedule.ts`, `src/lib/validators/checklist.ts`, `src/lib/validators/cross-checks.ts`, `src/lib/validators/index.ts`, `docs/PROGRESS.md`.
 - **Verification (Part A):** Programmatic validator test suite confirmed schedule overlap, bad budget sum, and uncovered checklist slot are caught, and a valid plan yields zero issues (`ALL_VALIDATOR_CHECKS_PASSED`), then deleted.
 - **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–3 intact.
+
+## Step 5 - Agent Prompts and Runners
+- **Built:** Implemented Mastermind, Workhorse, and Devil's Advocate system prompts and typed runners in `src/lib/agents/` (`mastermind.ts`, `workhorse.ts`, `devils-advocate.ts`, `index.ts`). Added transient 429/500/502/503/504 backoff retry in `src/lib/llm/gemini.ts` after hitting a transient 503 during live verification.
+- **Files created/changed:** `src/lib/agents/mastermind.ts`, `src/lib/agents/workhorse.ts`, `src/lib/agents/devils-advocate.ts`, `src/lib/agents/index.ts`, `src/lib/llm/gemini.ts`, `docs/PROGRESS.md`.
+- **Verification (Part A):** Live end-to-end agent test against Gemini passed (`MASTERMIND_OK tasks=4`, `WORKHORSE_OK schedule=6 budget=4 checklist=5`, `DEVILS_ADVOCATE_OK verdict=revise issues=4`), then deleted.
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–4 intact.

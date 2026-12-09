@@ -4,6 +4,8 @@ import { LLMError } from "./errors";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MAX_RETRIES = 2;
+const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
+const TRANSIENT_BACKOFF_MS = [1200, 2400];
 
 export interface GenerateStructuredOptions<T extends z.ZodType> {
   systemPrompt: string;
@@ -77,7 +79,27 @@ function formatZodIssues(error: z.ZodError): string {
     .join("; ");
 }
 
-async function callGemini(
+async function sleepWithSignal(
+  ms: number,
+  signal?: AbortSignal
+): Promise<void> {
+  if (signal?.aborted) {
+    throw new LLMError("timeout", "LLM request aborted");
+  }
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new LLMError("timeout", "LLM request aborted"));
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+async function callGeminiOnce(
   apiKey: string,
   model: string,
   systemPrompt: string,
@@ -146,6 +168,39 @@ async function callGemini(
   } finally {
     cleanup();
   }
+}
+
+async function callGemini(
+  apiKey: string,
+  model: string,
+  systemPrompt: string,
+  contents: GeminiContent[],
+  timeoutMs: number,
+  externalSignal?: AbortSignal
+): Promise<string> {
+  for (let i = 0; i <= TRANSIENT_BACKOFF_MS.length; i++) {
+    try {
+      return await callGeminiOnce(
+        apiKey,
+        model,
+        systemPrompt,
+        contents,
+        timeoutMs,
+        externalSignal
+      );
+    } catch (err) {
+      const isTransient =
+        err instanceof LLMError &&
+        err.status !== undefined &&
+        TRANSIENT_STATUSES.has(err.status);
+      if (isTransient && i < TRANSIENT_BACKOFF_MS.length) {
+        await sleepWithSignal(TRANSIENT_BACKOFF_MS[i], externalSignal);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new LLMError("api_error", "Gemini request failed after retries");
 }
 
 export async function generateStructured<T extends z.ZodType>(
