@@ -17,3 +17,9 @@
 - **Files created/changed:** `src/lib/llm/errors.ts`, `src/lib/llm/gemini.ts`, `src/lib/llm/index.ts`, `.env.local` (git-ignored), `docs/PROGRESS.md`.
 - **Verification (Part A):** Missing-key check passed (`MISSING_KEY_PATH_OK`); live Gemini API call with trivial Zod schema returned validated object (`LIVE_GEMINI_OK {"status":"ok","sum":5}`).
 - **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–2 files intact.
+
+## Step 4 - Deterministic Validators
+- **Built:** Implemented pure deterministic validators in `src/lib/validators/` (`budget.ts`, `schedule.ts`, `checklist.ts`, `cross-checks.ts`, `index.ts`) returning `CritiqueIssue[]` plus a combined `validatePlan` runner with `ValidatorCheck[]` summaries.
+- **Files created/changed:** `src/lib/validators/budget.ts`, `src/lib/validators/schedule.ts`, `src/lib/validators/checklist.ts`, `src/lib/validators/cross-checks.ts`, `src/lib/validators/index.ts`, `docs/PROGRESS.md`.
+- **Verification (Part A):** Programmatic validator test suite confirmed schedule overlap, bad budget sum, and uncovered checklist slot are caught, and a valid plan yields zero issues (`ALL_VALIDATOR_CHECKS_PASSED`), then deleted.
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–3 intact.
