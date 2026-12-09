@@ -90,8 +90,12 @@
   4. Codebase audit of `src/` and `public/`: 0 matches for `console.log`, `TODO`, `FIXME`, `lorem ipsum`, or `mock`; no unused files.
 - **Regression (Part B):** Walkthrough of Steps 1–13 deliverables confirmed all files, exports, routes, schemas, validators, agents, orchestrator, UI primitives, 3D logo/favicons, form, live agent stage, result view, and cross-element sync are intact.
 
-## Step 15 - Deployment (Prepared, Awaiting Live URL)
+## Step 15 - Deployment (Completed)
 - **Built:** Replaced boilerplate `README.md` with concise project overview, local setup, environment variables (`GEMINI_API_KEY`, `GEMINI_MODEL`), and Vercel deployment steps. Confirmed `maxDuration = 60` on `src/app/api/plan/route.ts` (with 50s orchestrator budget) and `.env.example` documents both env vars without values.
 - **Files created/changed:** `README.md`, `docs/PROGRESS.md`.
-- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed. Awaiting user's live Vercel URL to run Task 4 production stream & secret-leak check.
-- **Regression (Part B):** Steps 1–14 intact.
+- **Verification (Part A):** Live production deployment at `https://plan-with-me-rho.vercel.app/` verified:
+  - `/` returned `HTTP 200` with `<title>plan-with-me</title>`, `/icon.svg`, and `/apple-icon.png` (`HTTP 200`).
+  - Inspected HTML, 9 client JS chunks, and SSE stream frames — zero leaked `GEMINI_API_KEY` or secret values.
+  - Invalid input rejected with `HTTP 400`.
+  - Live SSE planning run completed end-to-end (`PROD_SSE_OK rounds=3 events=27 slots=7 budget=750/750 checklist=8 unresolved=0`).
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed; Steps 1–14 intact.
