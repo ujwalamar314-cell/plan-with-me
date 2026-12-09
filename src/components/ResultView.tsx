@@ -151,6 +151,18 @@ export function ResultView({
     };
 
     const onWheel = (e: WheelEvent) => {
+      const isDesktop = window.innerWidth >= 1024;
+      const canScrollPage =
+        document.documentElement.scrollHeight > window.innerHeight + 4;
+      if (!isDesktop && canScrollPage) {
+        const atTop = window.scrollY <= 2;
+        const atBottom =
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+          return;
+        }
+      }
       e.preventDefault();
       applyDelta(e.deltaY);
     };
@@ -163,8 +175,21 @@ export function ResultView({
       if (touchStartYRef.current === null) return;
       const y = e.touches[0]?.clientY;
       if (y === undefined) return;
-      e.preventDefault();
       const delta = touchStartYRef.current - y;
+      const isDesktop = window.innerWidth >= 1024;
+      const canScrollPage =
+        document.documentElement.scrollHeight > window.innerHeight + 4;
+      if (!isDesktop && canScrollPage) {
+        const atTop = window.scrollY <= 2;
+        const atBottom =
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
+        if ((delta > 0 && !atBottom) || (delta < 0 && !atTop)) {
+          touchStartYRef.current = y;
+          return;
+        }
+      }
+      e.preventDefault();
       touchStartYRef.current = y;
       applyDelta(delta * 1.6);
     };
@@ -369,7 +394,7 @@ export function ResultView({
   return (
     <section
       aria-label="Final event plan"
-      className="relative flex h-dvh w-full flex-col justify-center overflow-hidden"
+      className="relative flex min-h-dvh lg:h-dvh w-full flex-col justify-start lg:justify-center pt-16 pb-20 lg:py-0 overflow-x-hidden lg:overflow-hidden"
     >
       {/* Upward scroll chevron (always visible when previous page exists; floats gently, clickable, reacts to scroll up) */}
       {pageIndex > 0 && (
@@ -490,7 +515,8 @@ export function ResultView({
                   <Badge variant="neutral">{plan.schedule.length} slots</Badge>
                 </div>
 
-                <ol className="relative flex flex-col gap-2 border-l border-white/15 pl-5 ml-2 max-h-[64dvh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="lg:max-h-[64dvh] lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pl-2">
+                  <ol className="relative flex flex-col gap-2 border-l border-white/15 pl-5 ml-1.5">
                   {plan.schedule.map((slot) => {
                     const isHighlighted = linked.slots.has(slot.id);
                     const isDimmed = linked.hasFocus && !isHighlighted;
@@ -563,7 +589,8 @@ export function ResultView({
                       </motion.li>
                     );
                   })}
-                </ol>
+                  </ol>
+                </div>
               </Card>
 
               {/* 2. Budget Breakdown */}
