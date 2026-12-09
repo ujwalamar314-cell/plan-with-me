@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# plan-with-me
 
-## Getting Started
+AI Event Planner powered by three collaborating agents — **Mastermind**, **Workhorse**, and **Devil's Advocate** — that plan, validate, and refine a practical event schedule, budget split, and linked checklist in real time.
 
-First, run the development server:
+## Run Locally
 
 ```bash
+npm ci
+cp .env.example .env.local
+# Add your GEMINI_API_KEY and optional GEMINI_MODEL to .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Yes | Server-side Google Gemini API key |
+| `GEMINI_MODEL` | No | Gemini model ID (defaults to `gemini-3.5-flash-lite`) |
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub.
+2. Import the project in [Vercel](https://vercel.com/new).
+3. Add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in **Project Settings → Environment Variables**.
+4. Deploy. The streaming route `/api/plan` is configured with `maxDuration = 60`.

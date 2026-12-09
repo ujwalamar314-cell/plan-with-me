@@ -77,3 +77,21 @@
 - **Files created/changed:** `src/app/layout.tsx`, `src/components/AppShell.tsx`, `src/components/PlannerWorkspace.tsx`, `src/components/AgentStage.tsx`, `src/components/ResultView.tsx`, `docs/PROGRESS.md`.
 - **Verification (Part A):** `npx tsc --noEmit`, `npm run lint` (0 errors, 0 warnings), and `npm run build` passed; `next start` served `/` with verified `<title>plan-with-me</title>`, `og:title`, `Skip to content`, `icon.svg`, and `apple-icon.png` (`TITLE=True OG=True SKIP=True ICON=True APPLE=True`).
 - **Regression (Part B):** Steps 1–12 intact; all routes build and serve cleanly.
+
+## Step 14 - Full Regression Pass
+- **Built:** No code changes required; executed full clean-install, regression, failure-mode, and codebase audit pass.
+- **Verification (Part A):**
+  1. Clean install (`Remove-Item node_modules` + `npm ci`), `npx tsc --noEmit`, `npm run lint` (0 errors, 0 warnings), and `npm run build` all passed.
+  2. Three diverse live runs against production `next start`:
+     - `UI Design Workshop` (15 guests, 500 USD): `rounds=2`, `events=19`, `slots=5`, `budget=500/500 (100%)`, `checklist=5`, `unresolved=0`.
+     - `College Tech Fest` (250 guests, 5000 USD): `rounds=3`, `events=27`, `slots=6`, `budget=5000/5000 (100%)`, `checklist=7`, `unresolved=0`.
+     - `Birthday Party` (12 guests, 150 USD): `rounds=3`, `events=27`, `slots=5`, `budget=150/150 (100%)`, `checklist=7`, `unresolved=0`.
+  3. Failure modes verified: invalid input (`400`), mid-run client abort, missing/invalid API key (`error` SSE event without secrets), rate limit (`error` SSE event), and submit button disabled during active run.
+  4. Codebase audit of `src/` and `public/`: 0 matches for `console.log`, `TODO`, `FIXME`, `lorem ipsum`, or `mock`; no unused files.
+- **Regression (Part B):** Walkthrough of Steps 1–13 deliverables confirmed all files, exports, routes, schemas, validators, agents, orchestrator, UI primitives, 3D logo/favicons, form, live agent stage, result view, and cross-element sync are intact.
+
+## Step 15 - Deployment (Prepared, Awaiting Live URL)
+- **Built:** Replaced boilerplate `README.md` with concise project overview, local setup, environment variables (`GEMINI_API_KEY`, `GEMINI_MODEL`), and Vercel deployment steps. Confirmed `maxDuration = 60` on `src/app/api/plan/route.ts` (with 50s orchestrator budget) and `.env.example` documents both env vars without values.
+- **Files created/changed:** `README.md`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed. Awaiting user's live Vercel URL to run Task 4 production stream & secret-leak check.
+- **Regression (Part B):** Steps 1–14 intact.
