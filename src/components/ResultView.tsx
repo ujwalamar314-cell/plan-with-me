@@ -34,7 +34,7 @@ const CHART_COLORS = [
 
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
 const TOTAL_PAGES = 3;
-const SCROLL_THRESHOLD = 260;
+const SCROLL_THRESHOLD = 95;
 
 type LinkFocus =
   | { type: "slot"; id: string }
@@ -91,16 +91,16 @@ export function ResultView({
     lockUntilRef.current = performance.now() + 450;
   }, []);
 
-  // Decay scrollIntent back to 0 when user stops scrolling before threshold
+  // Gently decay scrollIntent back to 0 only after user pauses scrolling
   useEffect(() => {
     let raf = 0;
     const tick = () => {
       const now = performance.now();
       if (
         Math.abs(intentRef.current) > 0.005 &&
-        now - lastScrollAtRef.current > 120
+        now - lastScrollAtRef.current > 450
       ) {
-        intentRef.current *= 0.84;
+        intentRef.current *= 0.93;
         if (Math.abs(intentRef.current) < 0.01) {
           intentRef.current = 0;
         }
@@ -371,55 +371,88 @@ export function ResultView({
       aria-label="Final event plan"
       className="relative flex h-dvh w-full flex-col justify-center overflow-hidden"
     >
-      {/* Upward scroll chevron (top edge, moves up toward top as user scrolls up) */}
-      {pageIndex > 0 && upProgress > 0.02 && (
+      {/* Upward scroll chevron (always visible when previous page exists; floats gently, clickable, reacts to scroll up) */}
+      {pageIndex > 0 && (
         <div
-          aria-hidden="true"
-          className="pointer-events-none fixed left-1/2 top-11 z-40 -translate-x-1/2"
+          className="fixed left-1/2 top-9 z-40 -translate-x-1/2"
           style={{
-            opacity: Math.min(1, upProgress * 1.35),
-            transform: `translate3d(-50%, ${-upProgress * 28}px, 0)`,
+            opacity: upProgress > 0.02 ? 0.55 + upProgress * 0.45 : undefined,
+            transform: `translate3d(-50%, ${-upProgress * 24}px, 0)`,
           }}
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-white/90"
+          <motion.button
+            type="button"
+            aria-label="Previous page"
+            onClick={() => goToPage(pageIndex - 1)}
+            animate={
+              upProgress > 0.02 || prefersReducedMotion
+                ? { y: 0 }
+                : { y: [0, -5, 0] }
+            }
+            transition={
+              upProgress > 0.02 || prefersReducedMotion
+                ? { duration: 0.15 }
+                : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+            }
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 hover:text-white transition-colors cursor-pointer"
           >
-            <path d="M6 15l6-6 6 6" />
-          </svg>
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 15l6-6 6 6" />
+            </svg>
+          </motion.button>
         </div>
       )}
 
-      {/* Downward scroll chevron (bottom edge, moves down toward bottom as user scrolls down) */}
-      {pageIndex < TOTAL_PAGES - 1 && downProgress > 0.02 && (
+      {/* Downward scroll chevron (always visible when next page exists; floats gently, clickable, reacts to scroll down) */}
+      {pageIndex < TOTAL_PAGES - 1 && (
         <div
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-11 left-1/2 z-40 -translate-x-1/2"
+          className="fixed bottom-9 left-1/2 z-40 -translate-x-1/2"
           style={{
-            opacity: Math.min(1, downProgress * 1.35),
-            transform: `translate3d(-50%, ${downProgress * 28}px, 0)`,
+            opacity:
+              downProgress > 0.02 ? 0.55 + downProgress * 0.45 : undefined,
+            transform: `translate3d(-50%, ${downProgress * 24}px, 0)`,
           }}
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-white/90"
+          <motion.button
+            type="button"
+            aria-label="Next page"
+            onClick={() => goToPage(pageIndex + 1)}
+            animate={
+              downProgress > 0.02 || prefersReducedMotion
+                ? { y: 0 }
+                : { y: [0, 5, 0] }
+            }
+            transition={
+              downProgress > 0.02 || prefersReducedMotion
+                ? { duration: 0.15 }
+                : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+            }
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 hover:text-white transition-colors cursor-pointer"
           >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </motion.button>
         </div>
       )}
 
