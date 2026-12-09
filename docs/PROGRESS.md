@@ -11,3 +11,9 @@
 - **Files created/changed:** `src/lib/schemas/event-input.ts`, `src/lib/schemas/task-plan.ts`, `src/lib/schemas/plan.ts`, `src/lib/schemas/critique.ts`, `src/lib/schemas/agent-event.ts`, `src/lib/schemas/index.ts`, `docs/PROGRESS.md`.
 - **Verification (Part A):** `npx tsc --noEmit` passed; throwaway schema test script verified rejection of past dates, negative budgets, and zero guests, and acceptance of valid `EventInput`, `Plan`, `Critique`, and `AgentEvent` payloads (`ALL_SCHEMA_CHECKS_PASSED`), then deleted.
 - **Regression (Part B):** `npm run lint`, `npm run build`, and dev server (`HTTP 200` on `/`) all passed.
+
+## Step 3 - LLM Adapter
+- **Built:** Created server-side Gemini REST adapter in `src/lib/llm/` (`errors.ts`, `gemini.ts`, `index.ts`). Supports `GEMINI_API_KEY` and `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `responseMimeType: "application/json"`, markdown code-fence stripping, up to 2 validation/JSON self-correction retries, request timeout (`AbortController`), and typed `LLMError` codes (`missing_key`, `network_error`, `rate_limit`, `timeout`, `invalid_output`, `api_error`). Configured `.env.local` (git-ignored).
+- **Files created/changed:** `src/lib/llm/errors.ts`, `src/lib/llm/gemini.ts`, `src/lib/llm/index.ts`, `.env.local` (git-ignored), `docs/PROGRESS.md`.
+- **Verification (Part A):** Missing-key check passed (`MISSING_KEY_PATH_OK`); live Gemini API call with trivial Zod schema returned validated object (`LIVE_GEMINI_OK {"status":"ok","sum":5}`).
+- **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed; Steps 1–2 files intact.
