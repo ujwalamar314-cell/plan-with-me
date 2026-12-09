@@ -14,11 +14,11 @@ const SIZE_CLASSES = {
 };
 
 const TONE_CLASSES = {
-  neutral: "bg-violet-300/[0.08] border-violet-300/15 text-secondary",
-  mastermind: "bg-violet-600/20 border-violet-400/35 text-violet-200",
-  workhorse: "bg-fuchsia-500/18 border-fuchsia-400/35 text-fuchsia-200",
-  devils_advocate: "bg-rose-600/20 border-rose-500/38 text-rose-200",
-  success: "bg-violet-500/20 border-[#d4af37]/45 text-violet-100",
+  neutral: "bg-white/[0.06] border-white/15 text-white",
+  mastermind: "bg-[#881337]/35 border-[#be185d]/50 text-white",
+  workhorse: "bg-[#9f1239]/35 border-[#f43f5e]/50 text-white",
+  devils_advocate: "bg-[#be123c]/35 border-[#fb7185]/50 text-white",
+  success: "bg-[#881337]/30 border-white/25 text-white",
 };
 
 export function IconWrapper({

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { fadeUpVariants } from "./motion";
 
-export type CardTone = "surface" | "elevated" | "interactive";
+export type CardTone = "surface" | "elevated" | "interactive" | "floating";
 
 export interface CardProps extends Omit<HTMLMotionProps<"div">, "children"> {
   tone?: CardTone;
@@ -12,16 +12,16 @@ export interface CardProps extends Omit<HTMLMotionProps<"div">, "children"> {
 }
 
 const TONE_CLASSES: Record<CardTone, string> = {
-  surface:
-    "bg-[var(--bg-surface)] border border-[var(--border-subtle)] backdrop-blur-xl shadow-[var(--shadow-surface)]",
+  surface: "bg-transparent",
   elevated:
-    "bg-[var(--bg-surface-elevated)] border border-[var(--border-strong)] backdrop-blur-2xl shadow-[var(--shadow-surface)]",
+    "bg-white/[0.04] border border-white/15 backdrop-blur-2xl shadow-[var(--shadow-surface)]",
   interactive:
-    "bg-[var(--bg-surface)] border border-[var(--border-subtle)] backdrop-blur-xl shadow-[var(--shadow-surface)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]",
+    "bg-transparent transition-colors hover:bg-white/[0.03]",
+  floating: "bg-transparent",
 };
 
 export function Card({
-  tone = "surface",
+  tone = "floating",
   className = "",
   children,
   ...props

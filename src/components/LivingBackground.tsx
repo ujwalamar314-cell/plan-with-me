@@ -31,11 +31,11 @@ interface Ripple {
   rgb: [number, number, number];
 }
 
-const CALM_VIOLET: [number, number, number] = [109, 40, 217];
+const CALM_WINE: [number, number, number] = [136, 19, 55];
 const AGENT_RGB: Record<AgentName, [number, number, number]> = {
-  mastermind: [139, 92, 246],
-  workhorse: [232, 121, 249],
-  devils_advocate: [225, 29, 72],
+  mastermind: [190, 24, 93],
+  workhorse: [244, 63, 94],
+  devils_advocate: [251, 113, 133],
 };
 const CRIMSON_FLASH: [number, number, number] = [225, 29, 72];
 
@@ -64,8 +64,8 @@ export function LivingBackground({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef({
-    targetRgb: CALM_VIOLET as [number, number, number],
-    currentRgb: [...CALM_VIOLET] as [number, number, number],
+    targetRgb: CALM_WINE as [number, number, number],
+    currentRgb: [...CALM_WINE] as [number, number, number],
     pulse: 0,
     crimsonFlash: 0,
   });
@@ -74,7 +74,7 @@ export function LivingBackground({
     const nextRgb =
       status === "running" && activeAgent
         ? AGENT_RGB[activeAgent]
-        : CALM_VIOLET;
+        : CALM_WINE;
     stateRef.current.targetRgb = nextRgb;
   }, [activeAgent, status]);
 
@@ -181,7 +181,7 @@ export function LivingBackground({
       if (paused) return;
 
       const s = stateRef.current;
-      // Smoothly lerp color toward active agent or calm violet
+      // Smoothly lerp color toward active agent or calm wine
       for (let c = 0; c < 3; c++) {
         const target =
           s.crimsonFlash > 0.05
@@ -226,7 +226,7 @@ export function LivingBackground({
       );
       grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${spotAlpha})`);
       grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${spotAlpha * 0.38})`);
-      grad.addColorStop(1, "rgba(7, 4, 13, 0)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
@@ -353,12 +353,12 @@ export function LivingBackground({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#07040d]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black"
     >
-      {/* Layer 1: Deep violet ambient gradient field */}
-      <div className="violet-field-orb absolute -top-44 -left-36 h-[38rem] w-[38rem] rounded-full bg-[#4c1d95]/[0.24] blur-[130px]" />
-      <div className="violet-field-orb absolute -bottom-48 -right-32 h-[36rem] w-[36rem] rounded-full bg-[#7c3aed]/[0.16] blur-[140px]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(167,139,250,0.06),transparent_60%)]" />
+      {/* Layer 1: Deep wine gradient field over pure black */}
+      <div className="wine-field-orb absolute -top-44 -left-36 h-[40rem] w-[40rem] rounded-full bg-[#6b0f2b]/[0.32] blur-[140px]" />
+      <div className="wine-field-orb absolute -bottom-48 -right-32 h-[38rem] w-[38rem] rounded-full bg-[#881337]/[0.24] blur-[145px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(159,18,57,0.12),transparent_62%)]" />
 
       {/* Layers 2 & 3: Interactive spotlight, parallax constellations, and ripples */}
       {!disableCanvas && (

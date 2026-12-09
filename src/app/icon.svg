@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="64 84 384 364" fill="none">
   <defs>
     <linearGradient id="ribbon-left" x1="128" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C4B5FD" />
-      <stop offset="100%" stop-color="#6D28D9" />
+      <stop offset="0%" stop-color="#FDA4AF" />
+      <stop offset="100%" stop-color="#4C0519" />
     </linearGradient>
     <linearGradient id="ribbon-right" x1="384" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F5D0FE" />
-      <stop offset="100%" stop-color="#C026D3" />
+      <stop offset="0%" stop-color="#FECDD3" />
+      <stop offset="100%" stop-color="#881337" />
     </linearGradient>
     <linearGradient id="ribbon-top" x1="136" y1="154" x2="376" y2="154" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#E879F9" />
+      <stop offset="0%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#F43F5E" />
     </linearGradient>
     <radialGradient id="node-mastermind" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#EDE9FE" />
-      <stop offset="50%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#5B21B6" />
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="50%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#500724" />
     </radialGradient>
     <radialGradient id="node-workhorse" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#FAE8FF" />
-      <stop offset="50%" stop-color="#E879F9" />
-      <stop offset="100%" stop-color="#A21CAF" />
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="50%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#881337" />
     </radialGradient>
     <radialGradient id="node-advocate" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="0%" stop-color="#FFF1F2" />
       <stop offset="50%" stop-color="#E11D48" />
-      <stop offset="100%" stop-color="#881337" />
+      <stop offset="100%" stop-color="#4C0519" />
     </radialGradient>
   </defs>
 
   <path d="M132 152L380 152" stroke="url(#ribbon-top)" stroke-width="38" stroke-linecap="round" />
   <path d="M132 152L256 380" stroke="url(#ribbon-left)" stroke-width="38" stroke-linecap="round" />
   <path d="M380 152L256 380" stroke="url(#ribbon-right)" stroke-width="38" stroke-linecap="round" />
-  <circle cx="256" cy="236" r="64" fill="#0B0516" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="6" />
-  <path d="M226 237L247 258L290 213" stroke="#F5F2FA" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="256" cy="236" r="64" fill="#0A0205" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="5" />
+  <path d="M226 237L247 258L290 213" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
   <circle cx="132" cy="152" r="46" fill="url(#node-mastermind)" />
   <circle cx="380" cy="152" r="46" fill="url(#node-workhorse)" />
   <circle cx="256" cy="380" r="46" fill="url(#node-advocate)" />

@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="64 84 384 364" fill="none">
   <defs>
     <linearGradient id="ribbon-left" x1="128" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C4B5FD" />
-      <stop offset="55%" stop-color="#7C3AED" />
-      <stop offset="100%" stop-color="#4C1D95" />
+      <stop offset="0%" stop-color="#FDA4AF" />
+      <stop offset="55%" stop-color="#9F1239" />
+      <stop offset="100%" stop-color="#4C0519" />
     </linearGradient>
     <linearGradient id="ribbon-right" x1="384" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F5D0FE" />
-      <stop offset="55%" stop-color="#D946EF" />
-      <stop offset="100%" stop-color="#86198F" />
+      <stop offset="0%" stop-color="#FECDD3" />
+      <stop offset="55%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#500724" />
     </linearGradient>
     <linearGradient id="ribbon-top" x1="136" y1="154" x2="376" y2="154" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8B5CF6" />
-      <stop offset="50%" stop-color="#C084FC" />
-      <stop offset="100%" stop-color="#E879F9" />
+      <stop offset="0%" stop-color="#BE185D" />
+      <stop offset="50%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#F43F5E" />
     </linearGradient>
     <linearGradient id="check-arc" x1="184" y1="242" x2="338" y2="196" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F5F2FA" />
-      <stop offset="100%" stop-color="#DDD6FE" />
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E6" />
     </linearGradient>
     <radialGradient id="node-mastermind" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#EDE9FE" />
-      <stop offset="45%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#5B21B6" />
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="45%" stop-color="#BE185D" />
+      <stop offset="100%" stop-color="#500724" />
     </radialGradient>
     <radialGradient id="node-workhorse" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#FAE8FF" />
-      <stop offset="45%" stop-color="#E879F9" />
-      <stop offset="100%" stop-color="#A21CAF" />
-    </radialGradient>
-    <radialGradient id="node-advocate" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#FFE4E6" />
-      <stop offset="45%" stop-color="#E11D48" />
+      <stop offset="45%" stop-color="#F43F5E" />
       <stop offset="100%" stop-color="#881337" />
     </radialGradient>
+    <radialGradient id="node-advocate" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF1F2" />
+      <stop offset="45%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#4C0519" />
+    </radialGradient>
     <filter id="prism-shadow" x="72" y="96" width="368" height="352" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#04010A" flood-opacity="0.68" />
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.72" />
     </filter>
   </defs>
 
@@ -45,7 +45,7 @@
     <path d="M380 152L256 380" stroke="url(#ribbon-right)" stroke-width="32" stroke-linecap="round" />
     <path d="M150 143L362 143" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round" />
     <path d="M142 168L247 360" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round" />
-    <circle cx="256" cy="236" r="58" fill="#0B0516" fill-opacity="0.88" stroke="#D4AF37" stroke-opacity="0.36" stroke-width="3" />
+    <circle cx="256" cy="236" r="58" fill="#0A0205" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" />
     <path d="M230 237L248 255L286 215" stroke="url(#check-arc)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="132" cy="152" r="40" fill="url(#node-mastermind)" />
     <ellipse cx="121" cy="139" rx="14" ry="9" transform="rotate(-25 121 139)" fill="#FFFFFF" fill-opacity="0.52" />

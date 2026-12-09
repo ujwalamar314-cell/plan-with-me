@@ -9,7 +9,7 @@ export interface LogoProps {
   showWordmark?: boolean;
 }
 
-export function Logo({ size = 36, showWordmark = true }: LogoProps) {
+export function Logo({ size = 36, showWordmark = false }: LogoProps) {
   const uid = useId().replace(/:/g, "");
   const prefersReducedMotion = useReducedMotion();
 
@@ -58,7 +58,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
           viewBox="64 84 384 364"
           fill="none"
           aria-hidden="true"
-          className="block drop-shadow-[0_6px_16px_rgba(124,58,237,0.45)]"
+          className="block drop-shadow-[0_6px_16px_rgba(159,18,57,0.48)]"
         >
           <defs>
             <linearGradient
@@ -69,9 +69,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="380"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#C4B5FD" />
-              <stop offset="55%" stopColor="#7C3AED" />
-              <stop offset="100%" stopColor="#4C1D95" />
+              <stop offset="0%" stopColor="#FDA4AF" />
+              <stop offset="55%" stopColor="#9F1239" />
+              <stop offset="100%" stopColor="#4C0519" />
             </linearGradient>
             <linearGradient
               id={ids.ribbonRight}
@@ -81,9 +81,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="380"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#F5D0FE" />
-              <stop offset="55%" stopColor="#D946EF" />
-              <stop offset="100%" stopColor="#86198F" />
+              <stop offset="0%" stopColor="#FECDD3" />
+              <stop offset="55%" stopColor="#BE185D" />
+              <stop offset="100%" stopColor="#500724" />
             </linearGradient>
             <linearGradient
               id={ids.ribbonTop}
@@ -93,9 +93,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="154"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#8B5CF6" />
-              <stop offset="50%" stopColor="#C084FC" />
-              <stop offset="100%" stopColor="#E879F9" />
+              <stop offset="0%" stopColor="#BE185D" />
+              <stop offset="50%" stopColor="#E11D48" />
+              <stop offset="100%" stopColor="#F43F5E" />
             </linearGradient>
             <linearGradient
               id={ids.checkArc}
@@ -105,23 +105,23 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="196"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#F5F2FA" />
-              <stop offset="100%" stopColor="#DDD6FE" />
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#FFE4E6" />
             </linearGradient>
             <radialGradient id={ids.nodeMastermind} cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#EDE9FE" />
-              <stop offset="45%" stopColor="#8B5CF6" />
-              <stop offset="100%" stopColor="#5B21B6" />
+              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="45%" stopColor="#BE185D" />
+              <stop offset="100%" stopColor="#500724" />
             </radialGradient>
             <radialGradient id={ids.nodeWorkhorse} cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FAE8FF" />
-              <stop offset="45%" stopColor="#E879F9" />
-              <stop offset="100%" stopColor="#A21CAF" />
+              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="45%" stopColor="#F43F5E" />
+              <stop offset="100%" stopColor="#881337" />
             </radialGradient>
             <radialGradient id={ids.nodeAdvocate} cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="0%" stopColor="#FFF1F2" />
               <stop offset="45%" stopColor="#E11D48" />
-              <stop offset="100%" stopColor="#881337" />
+              <stop offset="100%" stopColor="#4C0519" />
             </radialGradient>
             <filter
               id={ids.shadow}
@@ -136,8 +136,8 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
                 dx="0"
                 dy="14"
                 stdDeviation="12"
-                floodColor="#04010A"
-                floodOpacity="0.68"
+                floodColor="#000000"
+                floodOpacity="0.72"
               />
             </filter>
           </defs>
@@ -179,11 +179,11 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               cx="256"
               cy="236"
               r="58"
-              fill="#0B0516"
-              fillOpacity="0.88"
-              stroke="#D4AF37"
-              strokeOpacity="0.36"
-              strokeWidth="3"
+              fill="#0A0205"
+              fillOpacity="0.9"
+              stroke="#FFFFFF"
+              strokeOpacity="0.22"
+              strokeWidth="2.5"
             />
             <path
               d="M230 237L248 255L286 215"
@@ -243,7 +243,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
         {!prefersReducedMotion && (
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-violet-200/20 to-transparent opacity-0 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-rose-200/20 to-transparent opacity-0 group-hover:opacity-100"
             initial={false}
             transition={{ duration: 0.45, ease: MOTION_EASE }}
           />
@@ -251,12 +251,8 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
       </motion.div>
 
       {showWordmark && (
-        <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-primary">
-          plan
-          <span className="text-violet-400">-</span>
-          with
-          <span className="text-fuchsia-400">-</span>
-          me
+        <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-white">
+          plan-with-me
         </span>
       )}
     </div>

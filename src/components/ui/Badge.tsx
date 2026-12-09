@@ -12,15 +12,15 @@ export type BadgeVariant =
   | "devils_advocate";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  neutral: "bg-violet-300/[0.08] text-secondary border-violet-300/15",
-  primary: "bg-violet-600/20 text-violet-200 border-violet-400/35",
-  secondary: "bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/35",
-  success: "bg-violet-500/20 text-violet-100 border-[#d4af37]/45",
-  warning: "bg-fuchsia-500/18 text-fuchsia-200 border-fuchsia-400/35",
-  danger: "bg-rose-600/20 text-rose-200 border-rose-500/38",
-  mastermind: "bg-violet-600/20 text-violet-200 border-violet-400/40",
-  workhorse: "bg-fuchsia-500/18 text-fuchsia-200 border-fuchsia-400/40",
-  devils_advocate: "bg-rose-600/20 text-rose-200 border-rose-500/40",
+  neutral: "bg-white/[0.06] text-white/85 border-white/15",
+  primary: "bg-[#881337]/35 text-white border-[#be185d]/45",
+  secondary: "bg-[#9f1239]/30 text-white border-[#f43f5e]/45",
+  success: "bg-[#881337]/30 text-white border-white/25",
+  warning: "bg-[#be123c]/30 text-white border-[#fb7185]/45",
+  danger: "bg-[#be123c]/35 text-white border-[#f43f5e]/55",
+  mastermind: "bg-[#881337]/35 text-white border-[#be185d]/50",
+  workhorse: "bg-[#9f1239]/35 text-white border-[#f43f5e]/50",
+  devils_advocate: "bg-[#be123c]/35 text-white border-[#fb7185]/50",
 };
 
 export interface BadgeProps {

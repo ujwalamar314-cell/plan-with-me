@@ -91,9 +91,9 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
       animate="visible"
       className="flex flex-col gap-5"
     >
-      {/* Top status bar */}
-      <Card tone="elevated" className="p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-violet-300/10">
+      {/* Top status bar (floating, no box background/border) */}
+      <Card tone="floating" className="p-2 sm:p-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
           <div className="flex items-center gap-2.5">
             <Badge variant={status === "completed" ? "success" : "primary"}>
               {currentRound > 0 ? `Round ${currentRound}` : "Initializing"}
@@ -153,10 +153,10 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                         : undefined,
                       borderColor: isActive ? id.color : undefined,
                     }}
-                    className={`relative z-10 flex w-full items-center gap-3 rounded-[var(--radius-lg)] border p-4 transition-colors duration-200 ${
+                    className={`relative z-10 flex w-full items-center gap-3 rounded-[var(--radius-lg)] p-4 transition-all duration-200 ${
                       isActive
-                        ? "bg-[#24143e]/80"
-                        : "border-violet-300/12 bg-[#120a1f]/75"
+                        ? "bg-white/[0.05] shadow-[0_0_28px_-6px_rgba(190,24,93,0.45)]"
+                        : "bg-transparent"
                     }`}
                   >
                     <IconWrapper tone={agent} size="md">
@@ -188,7 +188,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                       aria-hidden="true"
                       className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-6 items-center justify-center z-0"
                     >
-                      <div className="h-[2px] w-full bg-violet-300/15 relative overflow-hidden rounded-full">
+                      <div className="h-[2px] w-full bg-white/15 relative overflow-hidden rounded-full">
                         {isForwardPass &&
                           transitionEdge?.from === agent &&
                           !prefersReducedMotion && (
@@ -232,7 +232,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
 
         {/* Validator live indicators */}
         {validatorChecks.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-violet-300/10">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
             <span className="text-xs text-muted mr-1">Checks</span>
             {validatorChecks.map((check) => (
               <Badge
@@ -271,7 +271,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
       {/* Issues + Activity Feed */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Devil's Advocate issues */}
-        <Card className="p-4 sm:p-5 flex flex-col gap-3">
+        <Card tone="floating" className="p-2 sm:p-3 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Audit Issues
@@ -298,10 +298,10 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                     animate={{ opacity: resolved ? 0.55 : 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22, ease: MOTION_EASE }}
-                    className={`rounded-[var(--radius-md)] border px-3 py-2.5 text-xs transition-colors ${
+                    className={`rounded-[var(--radius-md)] px-3 py-2.5 text-xs transition-colors ${
                       resolved
-                        ? "border-[#d4af37]/30 bg-violet-600/10"
-                        : "border-violet-300/12 bg-[#120a1f]/75"
+                        ? "bg-white/[0.03]"
+                        : "bg-transparent"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
@@ -335,7 +335,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
         </Card>
 
         {/* Compact activity feed */}
-        <Card className="p-4 sm:p-5 flex flex-col gap-3">
+        <Card tone="floating" className="p-2 sm:p-3 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Activity

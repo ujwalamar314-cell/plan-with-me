@@ -29,7 +29,7 @@ export function AppShell({
       <div className="relative min-h-dvh flex flex-col overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[#6d28d9] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[#881337] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
         >
           Skip to content
         </a>
@@ -41,10 +41,10 @@ export function AppShell({
           isReturnPass={isReturnPass}
         />
 
-        {/* Minimal royal header */}
-        <header className="sticky top-0 z-30 border-b border-violet-300/12 bg-[#07040d]/72 backdrop-blur-xl">
+        {/* Minimal header: icon only, no line */}
+        <header className="sticky top-0 z-30">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-            <Logo size={36} showWordmark />
+            <Logo size={36} showWordmark={false} />
             {headerAction ? <div>{headerAction}</div> : null}
           </div>
         </header>

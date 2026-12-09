@@ -17,13 +17,13 @@ export interface ButtonProps
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#6d28d9] text-white shadow-[0_0_26px_-4px_rgba(124,58,237,0.6)] hover:bg-[#7c3aed] border border-violet-400/40",
+    "bg-[#881337] text-white shadow-[0_0_28px_-4px_rgba(159,18,57,0.65)] hover:bg-[#9f1239] border border-white/20",
   secondary:
-    "bg-[#1a0f2d]/80 text-primary border border-violet-300/15 hover:bg-[#24143e] hover:border-violet-300/30",
+    "bg-white/[0.06] text-white border border-white/15 hover:bg-white/[0.12] hover:border-white/25",
   ghost:
-    "bg-transparent text-secondary hover:text-primary hover:bg-violet-400/10 border border-transparent",
+    "bg-transparent text-white/80 hover:text-white hover:bg-white/[0.08] border border-transparent",
   danger:
-    "bg-rose-600/18 text-rose-200 border border-rose-500/35 hover:bg-rose-600/28",
+    "bg-[#be123c]/25 text-white border border-[#f43f5e]/45 hover:bg-[#be123c]/40",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

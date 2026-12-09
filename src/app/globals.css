@@ -3,37 +3,35 @@
 :root {
   color-scheme: dark;
 
-  /* Royal dark-violet & near-black surface tokens */
-  --bg-canvas: #07040d;
-  --bg-surface: rgba(18, 10, 31, 0.78);
-  --bg-surface-elevated: rgba(26, 15, 45, 0.88);
-  --bg-surface-hover: rgba(36, 20, 62, 0.92);
-  --border-subtle: rgba(167, 139, 250, 0.13);
-  --border-strong: rgba(167, 139, 250, 0.26);
+  /* Pure black base & transparent glass tokens */
+  --bg-canvas: #000000;
+  --bg-surface: transparent;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.04);
+  --bg-surface-hover: rgba(159, 18, 57, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  /* High-contrast text tokens */
-  --text-primary: #f5f2fa;
-  --text-secondary: #cbbde2;
-  --text-muted: #9380b0;
+  /* Crisp white text tokens */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.54);
 
-  /* Royal purple & orchid accents + sparing muted gold */
-  --accent-primary: #7c3aed;
-  --accent-primary-deep: #6d28d9;
-  --accent-primary-glow: rgba(124, 58, 237, 0.32);
-  --accent-secondary: #a78bfa;
-  --accent-secondary-glow: rgba(167, 139, 250, 0.22);
-  --accent-gold: #d4af37;
-  --accent-gold-hairline: rgba(212, 175, 55, 0.42);
+  /* Wine palette */
+  --accent-primary: #881337;
+  --accent-primary-deep: #6b0f2b;
+  --accent-primary-glow: rgba(159, 18, 57, 0.38);
+  --accent-secondary: #e11d48;
+  --accent-secondary-glow: rgba(225, 29, 72, 0.25);
 
-  /* Agent identity tokens */
-  --agent-mastermind: #8b5cf6;
-  --agent-workhorse: #e879f9;
-  --agent-advocate: #e11d48;
+  /* Agent identity tokens (wine spectrum) */
+  --agent-mastermind: #be185d;
+  --agent-workhorse: #f43f5e;
+  --agent-advocate: #fb7185;
 
   /* Semantic tokens */
-  --status-success: #a78bfa;
-  --status-warning: #e879f9;
-  --status-danger: #fb7185;
+  --status-success: #fda4af;
+  --status-warning: #fb7185;
+  --status-danger: #f43f5e;
 
   /* Radius & shadow tokens */
   --radius-sm: 0.5rem;
@@ -41,8 +39,7 @@
   --radius-lg: 1rem;
   --radius-xl: 1.375rem;
 
-  --shadow-surface: 0 16px 44px -14px rgba(3, 1, 8, 0.82),
-    inset 0 1px 0 0 rgba(167, 139, 250, 0.09);
+  --shadow-surface: 0 24px 60px -16px rgba(0, 0, 0, 0.85);
   --shadow-glow: 0 0 32px -6px var(--accent-primary-glow);
 
   /* Motion tokens */
@@ -71,36 +68,52 @@
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: #000000;
+  color: #ffffff;
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Deep violet background gradient field (compositor-only drift) */
-@keyframes violet-field-drift {
+/* Deep wine gradient field drift */
+@keyframes wine-field-drift {
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(3%, 2.5%, 0) scale(1.05);
+    transform: translate3d(3%, 2.5%, 0) scale(1.06);
   }
 }
 
-.violet-field-orb {
+.wine-field-orb {
   pointer-events: none;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .violet-field-orb {
-    animation: violet-field-drift 24s ease-in-out infinite;
+  .wine-field-orb {
+    animation: wine-field-drift 24s ease-in-out infinite;
   }
 }
 
-/* Accessible focus ring (skip inputs whose rounded wrappers handle focus-within) */
+/* Prevent white/yellow browser autofill box */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  background-color: transparent !important;
+  transition: background-color 999999s ease-in-out 0s;
+  caret-color: #ffffff;
+}
+
+/* Accessible focus ring (skip inputs/selects handled by underline) */
 :where(a, button, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-secondary);
   outline-offset: 2px;
@@ -122,10 +135,10 @@ select:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.2);
+  background: rgba(159, 18, 57, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.34);
+  background: rgba(225, 29, 72, 0.55);
 }

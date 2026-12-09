@@ -1,25 +1,14 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { EventInputSchema, type EventInput } from "@/lib/schemas";
-import {
-  Button,
-  Card,
-  Input,
-  MOTION_EASE,
-  MOTION_SPRING,
-  fadeUpVariants,
-} from "./ui";
-
-const EVENT_TYPE_CHIPS = [
-  "College Fest",
-  "Workshop",
-  "Birthday Party",
-  "Hackathon",
-  "Team Offsite",
-  "Community Meetup",
-] as const;
+import { Button, Card, MOTION_EASE, fadeUpVariants } from "./ui";
 
 const CURRENCIES = [
   "USD",
@@ -120,6 +109,7 @@ export function EventInputForm({
   const currency = selectedCurrency ?? detectedCurrency;
   const [guestsRaw, setGuestsRaw] = useState("");
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
+  const [focusedField, setFocusedField] = useState<FieldKey | null>(null);
 
   const todayIso = useSyncExternalStore(
     emptySubscribe,
@@ -191,20 +181,20 @@ export function EventInputForm({
         transition={{ duration: 0.24, ease: MOTION_EASE }}
       >
         <Card
-          tone="elevated"
-          className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+          tone="floating"
+          className="flex flex-wrap items-center justify-between gap-3 px-1 py-2"
         >
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
-            <span className="font-medium text-primary">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white">
+            <span className="font-medium text-white">
               {submittedInput.eventType}
             </span>
-            <span className="font-mono text-xs text-secondary">
+            <span className="font-mono text-xs text-white/80">
               {submittedInput.date}
             </span>
-            <span className="font-mono text-xs text-fuchsia-300">
+            <span className="font-mono text-xs text-rose-300">
               {submittedInput.budget.toLocaleString()} {submittedInput.currency}
             </span>
-            <span className="font-mono text-xs text-secondary">
+            <span className="font-mono text-xs text-white/80">
               {submittedInput.guests} guests
             </span>
           </div>
@@ -218,6 +208,11 @@ export function EventInputForm({
     );
   }
 
+  const isEventTypeActive = focusedField === "eventType" || eventType.length > 0;
+  const isDateActive = focusedField === "date" || date.length > 0;
+  const isGuestsActive = focusedField === "guests" || guestsRaw.length > 0;
+  const isBudgetActive = focusedField === "budget" || budgetRaw.length > 0;
+
   return (
     <motion.div
       layout
@@ -225,94 +220,142 @@ export function EventInputForm({
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="mx-auto w-full max-w-2xl"
+      className="mx-auto w-full max-w-xl"
     >
-      <Card tone="elevated" className="p-5 sm:p-8">
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2.5">
-            <Input
-              label="Event type"
+      <Card tone="elevated" className="p-6 sm:p-9">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
+          {/* Event type (underline + floating label) */}
+          <div className="relative pt-4">
+            <label
+              htmlFor="event-type-input"
+              className={`pointer-events-none absolute left-0 transition-all duration-200 origin-left ${
+                isEventTypeActive
+                  ? "top-0 text-xs text-white/75 scale-90"
+                  : "top-6 text-sm text-white/70"
+              }`}
+            >
+              Event type
+            </label>
+            <input
+              id="event-type-input"
               name="eventType"
               type="text"
               value={eventType}
+              onFocus={() => setFocusedField("eventType")}
               onChange={(e) => {
                 setEventType(e.target.value);
                 markTouched("eventType");
               }}
-              onBlur={() => markTouched("eventType")}
-              placeholder="e.g. College Fest, Workshop, Birthday"
+              onBlur={() => {
+                setFocusedField((prev) => (prev === "eventType" ? null : prev));
+                markTouched("eventType");
+              }}
               autoComplete="off"
-              error={touched.eventType ? fieldErrors.eventType : undefined}
+              aria-invalid={
+                touched.eventType && fieldErrors.eventType ? true : undefined
+              }
+              className={`h-10 w-full bg-transparent border-0 border-b text-sm text-white focus:outline-none transition-colors ${
+                touched.eventType && fieldErrors.eventType
+                  ? "border-rose-400"
+                  : focusedField === "eventType"
+                  ? "border-[#e11d48]"
+                  : "border-white/25 hover:border-white/45"
+              }`}
             />
-            <div
-              className="flex flex-wrap gap-1.5"
-              role="group"
-              aria-label="Common event types"
-            >
-              {EVENT_TYPE_CHIPS.map((chip) => {
-                const active = eventType.trim().toLowerCase() === chip.toLowerCase();
-                return (
-                  <motion.button
-                    key={chip}
-                    type="button"
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={MOTION_SPRING}
-                    onClick={() => {
-                      setEventType(chip);
-                      markTouched("eventType");
-                    }}
-                    className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "border-violet-400/65 bg-violet-600/25 text-violet-100 shadow-[0_0_0_1px_rgba(212,175,55,0.22)]"
-                        : "border-violet-300/15 bg-[#120a1f]/75 text-secondary hover:border-violet-300/30 hover:text-primary"
-                    }`}
-                  >
-                    {chip}
-                  </motion.button>
-                );
-              })}
-            </div>
+            <AnimatePresence mode="wait">
+              {touched.eventType && fieldErrors.eventType && (
+                <motion.p
+                  key="eventType-err"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  role="alert"
+                  className="mt-1.5 text-xs text-rose-300"
+                >
+                  {fieldErrors.eventType}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Input
-              label="Event date"
-              name="date"
-              type="date"
-              min={todayIso}
-              value={date}
-              onChange={(e) => {
-                setDate(e.target.value);
-                markTouched("date");
-              }}
-              onBlur={() => markTouched("date")}
-              className="[color-scheme:dark]"
-              error={touched.date ? fieldErrors.date : undefined}
-            />
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+            {/* Event date (underline + floating label) */}
+            <div className="relative pt-4">
+              <label
+                htmlFor="date-input"
+                className={`pointer-events-none absolute left-0 transition-all duration-200 origin-left ${
+                  isDateActive
+                    ? "top-0 text-xs text-white/75 scale-90"
+                    : "top-6 text-sm text-white/70"
+                }`}
+              >
+                Event date
+              </label>
+              <input
+                id="date-input"
+                name="date"
+                type="date"
+                min={todayIso}
+                value={date}
+                onFocus={() => setFocusedField("date")}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                  markTouched("date");
+                }}
+                onBlur={() => {
+                  setFocusedField((prev) => (prev === "date" ? null : prev));
+                  markTouched("date");
+                }}
+                aria-invalid={
+                  touched.date && fieldErrors.date ? true : undefined
+                }
+                className={`h-10 w-full bg-transparent border-0 border-b text-sm focus:outline-none transition-colors [color-scheme:dark] ${
+                  isDateActive ? "text-white" : "text-transparent"
+                } ${
+                  touched.date && fieldErrors.date
+                    ? "border-rose-400"
+                    : focusedField === "date"
+                    ? "border-[#e11d48]"
+                    : "border-white/25 hover:border-white/45"
+                }`}
+              />
+              <AnimatePresence mode="wait">
+                {touched.date && fieldErrors.date && (
+                  <motion.p
+                    key="date-err"
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    role="alert"
+                    className="mt-1.5 text-xs text-rose-300"
+                  >
+                    {fieldErrors.date}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
 
-            <div className="flex flex-col gap-1.5">
+            {/* Guests (underline + floating label + stepper) */}
+            <div className="relative pt-4">
               <label
                 htmlFor="guests-input"
-                className="text-xs font-medium tracking-wide text-secondary"
+                className={`pointer-events-none absolute left-0 transition-all duration-200 origin-left ${
+                  isGuestsActive
+                    ? "top-0 text-xs text-white/75 scale-90"
+                    : "top-6 text-sm text-white/70"
+                }`}
               >
                 Guests
               </label>
               <div
-                className={`flex items-center rounded-[var(--radius-md)] border bg-[#120a1f]/75 transition-all duration-150 focus-within:bg-[#1a0f2d]/90 ${
+                className={`flex items-center border-0 border-b transition-colors ${
                   touched.guests && fieldErrors.guests
-                    ? "border-rose-500/65 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.18)]"
-                    : "border-violet-300/15 hover:border-violet-300/28 focus-within:border-violet-400/75 focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.2)]"
+                    ? "border-rose-400"
+                    : focusedField === "guests"
+                    ? "border-[#e11d48]"
+                    : "border-white/25 hover:border-white/45"
                 }`}
               >
-                <button
-                  type="button"
-                  aria-label="Decrease guests"
-                  onClick={() => handleStepGuests(-1)}
-                  className="h-11 px-3.5 text-base font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
-                >
-                  −
-                </button>
                 <input
                   id="guests-input"
                   name="guests"
@@ -321,22 +364,33 @@ export function EventInputForm({
                   step={1}
                   inputMode="numeric"
                   value={guestsRaw}
+                  onFocus={() => setFocusedField("guests")}
                   onChange={(e) => {
                     setGuestsRaw(e.target.value);
                     markTouched("guests");
                   }}
-                  onBlur={() => markTouched("guests")}
-                  placeholder="0"
+                  onBlur={() => {
+                    setFocusedField((prev) => (prev === "guests" ? null : prev));
+                    markTouched("guests");
+                  }}
                   aria-invalid={
                     touched.guests && fieldErrors.guests ? true : undefined
                   }
-                  className="h-11 w-full bg-transparent text-center font-mono text-sm text-primary placeholder:text-muted focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  className="h-10 w-full bg-transparent font-mono text-sm text-white focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 />
+                <button
+                  type="button"
+                  aria-label="Decrease guests"
+                  onClick={() => handleStepGuests(-1)}
+                  className="h-10 px-2.5 text-base text-white/70 hover:text-white transition-colors cursor-pointer"
+                >
+                  −
+                </button>
                 <button
                   type="button"
                   aria-label="Increase guests"
                   onClick={() => handleStepGuests(1)}
-                  className="h-11 px-3.5 text-base font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
+                  className="h-10 px-2 text-base text-white/70 hover:text-white transition-colors cursor-pointer"
                 >
                   +
                 </button>
@@ -349,7 +403,7 @@ export function EventInputForm({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     role="alert"
-                    className="text-xs text-rose-300"
+                    className="mt-1.5 text-xs text-rose-300"
                   >
                     {fieldErrors.guests}
                   </motion.p>
@@ -358,18 +412,25 @@ export function EventInputForm({
             </div>
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          {/* Total budget (underline + floating label + currency) */}
+          <div className="relative pt-4">
             <label
               htmlFor="budget-input"
-              className="text-xs font-medium tracking-wide text-secondary"
+              className={`pointer-events-none absolute left-0 transition-all duration-200 origin-left ${
+                isBudgetActive
+                  ? "top-0 text-xs text-white/75 scale-90"
+                  : "top-6 text-sm text-white/70"
+              }`}
             >
               Total budget
             </label>
             <div
-              className={`flex items-center rounded-[var(--radius-md)] border bg-[#120a1f]/75 pl-3 transition-all duration-150 focus-within:bg-[#1a0f2d]/90 ${
+              className={`flex items-center border-0 border-b transition-colors ${
                 touched.budget && fieldErrors.budget
-                  ? "border-rose-500/65 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.18)]"
-                  : "border-violet-300/15 hover:border-violet-300/28 focus-within:border-violet-400/75 focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.2)]"
+                  ? "border-rose-400"
+                  : focusedField === "budget"
+                  ? "border-[#e11d48]"
+                  : "border-white/25 hover:border-white/45"
               }`}
             >
               <input
@@ -378,16 +439,19 @@ export function EventInputForm({
                 type="text"
                 inputMode="decimal"
                 value={formatBudgetDisplay(budgetRaw)}
+                onFocus={() => setFocusedField("budget")}
                 onChange={(e) => {
                   setBudgetRaw(sanitizeBudgetInput(e.target.value));
                   markTouched("budget");
                 }}
-                onBlur={() => markTouched("budget")}
-                placeholder="0"
+                onBlur={() => {
+                  setFocusedField((prev) => (prev === "budget" ? null : prev));
+                  markTouched("budget");
+                }}
                 aria-invalid={
                   touched.budget && fieldErrors.budget ? true : undefined
                 }
-                className="h-11 w-full bg-transparent font-mono text-sm text-primary placeholder:text-muted focus:outline-none"
+                className="h-10 w-full bg-transparent font-mono text-sm text-white focus:outline-none"
               />
               <label htmlFor="currency-select" className="sr-only">
                 Currency
@@ -400,13 +464,13 @@ export function EventInputForm({
                   setSelectedCurrency(e.target.value);
                   markTouched("currency");
                 }}
-                className="h-11 rounded-r-[var(--radius-md)] border-l border-violet-300/15 bg-[#1a0f2d]/70 px-3 font-mono text-xs font-medium text-violet-200 focus:outline-none cursor-pointer"
+                className="h-10 bg-transparent pl-3 pr-1 font-mono text-xs font-medium text-white/90 focus:outline-none cursor-pointer"
               >
                 {CURRENCIES.map((code) => (
                   <option
                     key={code}
                     value={code}
-                    className="bg-[#120a1f] text-primary"
+                    className="bg-[#18050b] text-white"
                   >
                     {code}
                   </option>
@@ -421,7 +485,7 @@ export function EventInputForm({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   role="alert"
-                  className="text-xs text-rose-300"
+                  className="mt-1.5 text-xs text-rose-300"
                 >
                   {fieldErrors.budget}
                 </motion.p>
@@ -429,7 +493,7 @@ export function EventInputForm({
             </AnimatePresence>
           </div>
 
-          <div className="pt-1">
+          <div className="pt-2">
             <Button
               type="submit"
               variant="primary"

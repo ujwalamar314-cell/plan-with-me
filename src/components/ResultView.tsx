@@ -17,13 +17,13 @@ import {
 import type { TrackedIssue } from "./usePlanRun";
 
 const CHART_COLORS = [
-  "#8b5cf6",
-  "#e879f9",
-  "#c084fc",
+  "#881337",
+  "#be185d",
   "#e11d48",
-  "#a78bfa",
-  "#d946ef",
-  "#7c3aed",
+  "#f43f5e",
+  "#fb7185",
+  "#9f1239",
+  "#fda4af",
 ];
 
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
@@ -238,8 +238,8 @@ export function ResultView({
       animate="visible"
       className="flex flex-col gap-6 pb-8"
     >
-      {/* Devil's Advocate Audit Summary + Actions */}
-      <Card tone="elevated" className="p-4 sm:p-6">
+      {/* Devil's Advocate Audit Summary + Actions (floating, no box/border) */}
+      <Card tone="floating" className="p-2 sm:p-3">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge
@@ -247,20 +247,20 @@ export function ResultView({
             >
               Checked by Devil&apos;s Advocate
             </Badge>
-            <span className="font-mono text-xs text-secondary">
+            <span className="font-mono text-xs text-white/80">
               {rounds} round{rounds === 1 ? "" : "s"}
             </span>
-            <span className="text-muted">·</span>
-            <span className="font-mono text-xs text-violet-200">
+            <span className="text-white/40">·</span>
+            <span className="font-mono text-xs text-rose-200">
               {issuesFixedCount} fixed
             </span>
-            <span className="text-muted">·</span>
-            <span className="font-mono text-xs text-fuchsia-300">
+            <span className="text-white/40">·</span>
+            <span className="font-mono text-xs text-rose-300">
               {completedChecklistCount}/{plan.checklist.length} ready
             </span>
             {unresolvedIssues.length > 0 && (
               <>
-                <span className="text-muted">·</span>
+                <span className="text-white/40">·</span>
                 <span className="font-mono text-xs text-rose-300">
                   {unresolvedIssues.length} unresolved
                 </span>
@@ -291,17 +291,17 @@ export function ResultView({
         </div>
 
         {unresolvedIssues.length > 0 && (
-          <ul className="mt-4 flex flex-col gap-2 border-t border-violet-300/10 pt-4">
+          <ul className="mt-4 flex flex-col gap-2 pt-3">
             {unresolvedIssues.map((issue) => (
               <li
                 key={issue.id}
-                className="flex flex-wrap items-baseline gap-2 rounded-[var(--radius-sm)] border border-rose-500/30 bg-rose-600/10 px-3 py-2 text-xs"
+                className="flex flex-wrap items-baseline gap-2 px-1 py-1.5 text-xs"
               >
                 <Badge variant="danger">{issue.severity}</Badge>
-                <span className="font-mono text-[11px] text-muted">
+                <span className="font-mono text-[11px] text-white/55">
                   {issue.deliverable}
                 </span>
-                <span className="text-rose-100">{issue.problem}</span>
+                <span className="text-white/90">{issue.problem}</span>
               </li>
             ))}
           </ul>
@@ -310,16 +310,16 @@ export function ResultView({
 
       {/* Main 3-Section Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* 1. Schedule Timeline */}
-        <Card className="p-5 sm:p-6 lg:col-span-5 flex flex-col gap-4">
+        {/* 1. Schedule Timeline (floating) */}
+        <Card tone="floating" className="p-2 sm:p-3 lg:col-span-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-primary">
+            <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
               Schedule
             </h2>
             <Badge variant="neutral">{plan.schedule.length} slots</Badge>
           </div>
 
-          <ol className="relative flex flex-col gap-3 border-l border-violet-300/15 pl-5 ml-2">
+          <ol className="relative flex flex-col gap-3 border-l border-white/15 pl-5 ml-2">
             {plan.schedule.map((slot) => {
               const isHighlighted = linked.slots.has(slot.id);
               const isDimmed = linked.hasFocus && !isHighlighted;
@@ -337,10 +337,10 @@ export function ResultView({
                     aria-hidden="true"
                     className={`absolute -left-[26px] top-3 h-2.5 w-2.5 rounded-full border-2 transition-colors ${
                       allDone
-                        ? "border-[#d4af37] bg-violet-400"
+                        ? "border-rose-300 bg-[#e11d48]"
                         : isHighlighted
-                        ? "border-fuchsia-300 bg-violet-500"
-                        : "border-violet-400 bg-[var(--bg-canvas)]"
+                        ? "border-rose-300 bg-[#be185d]"
+                        : "border-[#9f1239] bg-black"
                     }`}
                   />
                   <button
@@ -357,20 +357,20 @@ export function ResultView({
                     }
                     onBlur={() => setHoveredFocus(null)}
                     onClick={() => togglePin({ type: "slot", id: slot.id })}
-                    className={`w-full text-left rounded-[var(--radius-sm)] border px-3 py-2 transition-all cursor-pointer ${
+                    className={`w-full text-left rounded-[var(--radius-sm)] px-3 py-2 transition-all cursor-pointer ${
                       isHighlighted
-                        ? "border-violet-400/60 bg-violet-600/18 shadow-[0_0_0_1px_rgba(212,175,55,0.2)]"
-                        : "border-transparent hover:border-violet-300/15 hover:bg-violet-400/[0.06]"
+                        ? "bg-[#881337]/25"
+                        : "hover:bg-white/[0.04]"
                     } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-fuchsia-300">
+                      <span className="font-mono text-xs text-rose-300">
                         {slot.startTime} – {slot.endTime}
                       </span>
                       {readiness && readiness.total > 0 && (
                         <span
                           className={`font-mono text-[10px] ${
-                            allDone ? "text-violet-200" : "text-muted"
+                            allDone ? "text-rose-200" : "text-white/55"
                           }`}
                         >
                           {readiness.done}/{readiness.total}
@@ -390,25 +390,25 @@ export function ResultView({
           </ol>
         </Card>
 
-        {/* 2. Budget Breakdown */}
-        <Card className="p-5 sm:p-6 lg:col-span-7 flex flex-col gap-5">
+        {/* 2. Budget Breakdown (floating) */}
+        <Card tone="floating" className="p-2 sm:p-3 lg:col-span-7 flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-primary">
+            <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
               Budget
             </h2>
             <div className="flex items-center gap-2 font-mono text-xs">
-              <span className="text-secondary">
+              <span className="text-white/75">
                 Allocated:{" "}
                 <AnimatedNumber
                   value={allocatedBudget}
                   suffix={` ${plan.budget.currency}`}
-                  className="text-primary"
+                  className="text-white"
                 />
               </span>
               <span
                 className={
                   Math.abs(remainingBudget) <= 1
-                    ? "text-violet-200"
+                    ? "text-rose-200"
                     : "text-rose-300"
                 }
               >
@@ -430,7 +430,7 @@ export function ResultView({
                   cy="72"
                   r={donutRadius}
                   fill="none"
-                  stroke="rgba(167,139,250,0.1)"
+                  stroke="rgba(255,255,255,0.08)"
                   strokeWidth="16"
                 />
                 {donutSegments.map(({ cat, color, length, offset }) => {
@@ -480,7 +480,7 @@ export function ResultView({
                     }
                   />
                 </span>
-                <span className="font-mono text-[10px] text-fuchsia-300">
+                <span className="font-mono text-[10px] text-rose-300">
                   {activeBudgetCategory
                     ? `${activeBudgetCategory.percentage}%`
                     : plan.budget.currency}
@@ -509,10 +509,10 @@ export function ResultView({
                       }
                       onBlur={() => setHoveredFocus(null)}
                       onClick={() => togglePin({ type: "budget", id: cat.id })}
-                      className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition-all cursor-pointer ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2 text-xs transition-all cursor-pointer ${
                         isHighlighted
-                          ? "border-fuchsia-400/55 bg-fuchsia-500/12 shadow-[0_0_0_1px_rgba(212,175,55,0.18)]"
-                          : "border-violet-300/10 bg-[#120a1f]/70 hover:border-violet-300/25"
+                          ? "bg-[#881337]/30"
+                          : "hover:bg-white/[0.04]"
                       } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -544,11 +544,11 @@ export function ResultView({
           </div>
         </Card>
 
-        {/* 3. Checklist */}
-        <Card className="p-5 sm:p-6 lg:col-span-12 flex flex-col gap-5">
+        {/* 3. Checklist (floating) */}
+        <Card tone="floating" className="p-2 sm:p-3 lg:col-span-12 flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-primary">
+              <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
                 Checklist
               </h2>
               <Badge variant="neutral">
@@ -569,7 +569,7 @@ export function ResultView({
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="rgba(167,139,250,0.12)"
+                  stroke="rgba(255,255,255,0.12)"
                   strokeWidth="4"
                 />
                 <motion.circle
@@ -577,7 +577,7 @@ export function ResultView({
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="#a78bfa"
+                  stroke="#e11d48"
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
@@ -585,7 +585,7 @@ export function ResultView({
                   transition={MOTION_SPRING}
                 />
               </svg>
-              <span className="font-mono text-xs text-violet-200">
+              <span className="font-mono text-xs text-rose-200">
                 {checklistProgress}%
               </span>
             </div>
@@ -594,7 +594,7 @@ export function ResultView({
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {groupedChecklist.map(([category, items]) => (
               <div key={category} className="flex flex-col gap-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-white/75">
                   {category}
                 </h3>
                 <ul className="flex flex-col gap-2">
@@ -617,20 +617,20 @@ export function ResultView({
                           }
                           onBlur={() => setHoveredFocus(null)}
                           onClick={() => onToggleChecklistItem(item.id)}
-                          className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] border px-3.5 py-2.5 text-left text-xs transition-all cursor-pointer ${
+                          className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-left text-xs transition-all cursor-pointer ${
                             isHighlighted
-                              ? "border-violet-400/65 bg-violet-600/18"
+                              ? "bg-[#881337]/30"
                               : isDone
-                              ? "border-[#d4af37]/30 bg-violet-600/12"
-                              : "border-violet-300/12 bg-[#120a1f]/70 hover:border-violet-300/28"
+                              ? "bg-white/[0.03]"
+                              : "hover:bg-white/[0.04]"
                           } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                         >
                           <span
                             aria-hidden="true"
                             className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               isDone
-                                ? "border-[#d4af37]/70 bg-violet-500 text-white"
-                                : "border-violet-300/30 bg-transparent"
+                                ? "border-[#e11d48] bg-[#881337] text-white"
+                                : "border-white/35 bg-transparent"
                             }`}
                           >
                             {isDone && (
