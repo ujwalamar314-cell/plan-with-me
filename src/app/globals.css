@@ -100,10 +100,15 @@ body {
   }
 }
 
-/* Accessible focus ring with subtle royal gold hairline */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 1.5px solid var(--accent-gold);
+/* Accessible focus ring (skip inputs whose rounded wrappers handle focus-within) */
+:where(a, button, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-secondary);
   outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: none;
 }
 
 /* Refined scrollbars */
