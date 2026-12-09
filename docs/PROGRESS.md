@@ -47,3 +47,9 @@
 - **Files created/changed:** `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `public/logo.svg`, `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`, `src/components/Logo.tsx`, `src/components/AppShell.tsx`, `src/components/ui/motion.ts`, `src/components/ui/Button.tsx`, `src/components/ui/Input.tsx`, `src/components/ui/Card.tsx`, `src/components/ui/Badge.tsx`, `src/components/ui/IconWrapper.tsx`, `src/components/ui/AnimatedNumber.tsx`, `src/components/ui/index.ts`, `docs/PROGRESS.md`.
 - **Verification (Part A):** Dev server served `/`, `/logo.svg`, `/icon.svg`, `/favicon.ico`, and `/apple-icon.png` with HTTP 200 and rendered the `plan-with-me` wordmark (`HAS_WORDMARK=True`).
 - **Regression (Part B):** `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `POST /api/plan` validation (`API400=400`) all passed; Steps 1–7 intact.
+
+## Step 9 - Input Experience
+- **Built:** Implemented `EventInputForm` (`src/components/EventInputForm.tsx`) and `PlannerWorkspace` (`src/components/PlannerWorkspace.tsx`) wired into `src/app/page.tsx`. Includes empty initial fields (no prefilled demo values), quick-select event-type chips, past-date-blocking date input, live-formatted budget input with locale-detected currency selector (`useSyncExternalStore`), guest stepper with direct typing, live `EventInputSchema` validation with animated inline errors, disabled submit until valid, and compact summary transition on submit.
+- **Files created/changed:** `src/components/EventInputForm.tsx`, `src/components/PlannerWorkspace.tsx`, `src/app/page.tsx`, `docs/PROGRESS.md`.
+- **Verification (Part A):** `npx tsc --noEmit`, `npm run lint`, and `npm run build` passed; dev server rendered all 4 form inputs, currency selector, and submit button (`HAS_FIELDS=True`).
+- **Regression (Part B):** `POST /api/plan` validation (`API400=400`) and Steps 1–8 intact.
