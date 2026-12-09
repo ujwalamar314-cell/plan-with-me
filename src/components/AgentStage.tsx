@@ -89,11 +89,11 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
       variants={fadeUpVariants}
       initial="hidden"
       animate="visible"
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4"
     >
       {/* Top status bar (floating, no box background/border) */}
-      <Card tone="floating" className="p-2 sm:p-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
+      <Card tone="floating" className="p-2 sm:p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/10">
           <div className="flex items-center gap-2.5">
             <Badge variant={status === "completed" ? "success" : "primary"}>
               {currentRound > 0 ? `Round ${currentRound}` : "Initializing"}
@@ -126,7 +126,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
         </div>
 
         {/* Connected 3-Agent Visual */}
-        <div className="relative py-6">
+        <div className="relative py-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6 items-center relative">
             {AGENT_ORDER.map((agent, idx) => {
               const id = AGENT_IDENTITY[agent];
@@ -292,7 +292,10 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                 : "No issues recorded."}
             </p>
           ) : (
-            <ul className="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1">
+            <ul
+              aria-label="Audit issues"
+              className="flex flex-col gap-2 max-h-40 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               <AnimatePresence initial={false}>
                 {trackedIssues.map(({ issue, resolved }) => (
                   <motion.li
@@ -351,7 +354,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
 
           <ul
             aria-live="polite"
-            className="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"
+            className="flex flex-col gap-1.5 max-h-40 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <AnimatePresence initial={false}>
               {feed.map((item) => (

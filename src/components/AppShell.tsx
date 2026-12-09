@@ -41,11 +41,15 @@ export function AppShell({
           isReturnPass={isReturnPass}
         />
 
-        {/* Minimal header: icon pinned left, no line */}
-        <header className="sticky top-0 z-30">
-          <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6">
-            <Logo size={36} showWordmark={false} />
-            {headerAction ? <div>{headerAction}</div> : null}
+        {/* Floating icon-only header positioned symmetrically in left/top margin */}
+        <header className="pointer-events-none fixed top-0 left-0 right-0 z-30">
+          <div className="flex items-center justify-between pt-5 pl-5 pr-5 sm:pt-7 sm:pl-9 sm:pr-8 lg:pt-8 lg:pl-12">
+            <div className="pointer-events-auto">
+              <Logo size={36} showWordmark={false} />
+            </div>
+            {headerAction ? (
+              <div className="pointer-events-auto">{headerAction}</div>
+            ) : null}
           </div>
         </header>
 
@@ -53,7 +57,7 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10 focus:outline-none"
+          className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 sm:px-6 focus:outline-none"
         >
           {children}
         </main>
