@@ -188,13 +188,13 @@ export function EventInputForm({
             <span className="font-medium text-white">
               {submittedInput.eventType}
             </span>
-            <span className="font-mono text-xs text-white/80">
+            <span className="tabular-nums text-xs text-white/80">
               {submittedInput.date}
             </span>
-            <span className="font-mono text-xs text-rose-300">
+            <span className="tabular-nums text-xs text-rose-300">
               {submittedInput.budget.toLocaleString()} {submittedInput.currency}
             </span>
-            <span className="font-mono text-xs text-white/80">
+            <span className="tabular-nums text-xs text-white/80">
               {submittedInput.guests} guests
             </span>
           </div>
@@ -376,7 +376,7 @@ export function EventInputForm({
                   aria-invalid={
                     touched.guests && fieldErrors.guests ? true : undefined
                   }
-                  className="h-10 w-full bg-transparent font-mono text-sm text-white focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  className="h-10 w-full bg-transparent tabular-nums text-sm text-white focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 />
                 <button
                   type="button"
@@ -451,7 +451,7 @@ export function EventInputForm({
                 aria-invalid={
                   touched.budget && fieldErrors.budget ? true : undefined
                 }
-                className="h-10 w-full bg-transparent font-mono text-sm text-white focus:outline-none"
+                className="h-10 w-full bg-transparent tabular-nums text-sm text-white focus:outline-none"
               />
               <label htmlFor="currency-select" className="sr-only">
                 Currency
@@ -464,7 +464,7 @@ export function EventInputForm({
                   setSelectedCurrency(e.target.value);
                   markTouched("currency");
                 }}
-                className="h-10 bg-transparent pl-3 pr-1 font-mono text-xs font-medium text-white/90 focus:outline-none cursor-pointer"
+                className="h-10 bg-transparent pl-3 pr-1 tabular-nums text-xs font-medium text-white/90 focus:outline-none cursor-pointer"
               >
                 {CURRENCIES.map((code) => (
                   <option

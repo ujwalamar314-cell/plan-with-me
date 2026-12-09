@@ -46,7 +46,7 @@ export function AnimatedNumber({
   });
 
   return (
-    <span className={`font-mono tabular-nums ${className}`}>
+    <span className={`tabular-nums ${className}`}>
       {prefix}
       {formatted}
       {suffix}

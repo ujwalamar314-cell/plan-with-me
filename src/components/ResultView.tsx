@@ -247,21 +247,21 @@ export function ResultView({
             >
               Checked by Devil&apos;s Advocate
             </Badge>
-            <span className="font-mono text-xs text-white/80">
+            <span className="tabular-nums text-xs text-white/80">
               {rounds} round{rounds === 1 ? "" : "s"}
             </span>
             <span className="text-white/40">·</span>
-            <span className="font-mono text-xs text-rose-200">
+            <span className="tabular-nums text-xs text-rose-200">
               {issuesFixedCount} fixed
             </span>
             <span className="text-white/40">·</span>
-            <span className="font-mono text-xs text-rose-300">
+            <span className="tabular-nums text-xs text-rose-300">
               {completedChecklistCount}/{plan.checklist.length} ready
             </span>
             {unresolvedIssues.length > 0 && (
               <>
                 <span className="text-white/40">·</span>
-                <span className="font-mono text-xs text-rose-300">
+                <span className="tabular-nums text-xs text-rose-300">
                   {unresolvedIssues.length} unresolved
                 </span>
               </>
@@ -278,10 +278,10 @@ export function ResultView({
                 Clear highlight
               </Button>
             )}
-            <Button variant="secondary" size="sm" onClick={handleCopy}>
+            <Button variant="ghost" size="sm" onClick={handleCopy}>
               {copied ? "Copied" : "Copy plan"}
             </Button>
-            <Button variant="secondary" size="sm" onClick={handleDownload}>
+            <Button variant="ghost" size="sm" onClick={handleDownload}>
               Download .md
             </Button>
             <Button variant="primary" size="sm" onClick={onReset}>
@@ -298,7 +298,7 @@ export function ResultView({
                 className="flex flex-wrap items-baseline gap-2 px-1 py-1.5 text-xs"
               >
                 <Badge variant="danger">{issue.severity}</Badge>
-                <span className="font-mono text-[11px] text-white/55">
+                <span className="tabular-nums text-[11px] text-white/55">
                   {issue.deliverable}
                 </span>
                 <span className="text-white/90">{issue.problem}</span>
@@ -364,12 +364,12 @@ export function ResultView({
                     } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-rose-300">
+                      <span className="tabular-nums text-xs text-rose-300">
                         {slot.startTime} – {slot.endTime}
                       </span>
                       {readiness && readiness.total > 0 && (
                         <span
-                          className={`font-mono text-[10px] ${
+                          className={`tabular-nums text-[10px] ${
                             allDone ? "text-rose-200" : "text-white/55"
                           }`}
                         >
@@ -396,7 +396,7 @@ export function ResultView({
             <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
               Budget
             </h2>
-            <div className="flex items-center gap-2 font-mono text-xs">
+            <div className="flex items-center gap-2 tabular-nums text-xs">
               <span className="text-white/75">
                 Allocated:{" "}
                 <AnimatedNumber
@@ -471,7 +471,7 @@ export function ResultView({
                 <span className="text-[11px] text-muted truncate max-w-[100px]">
                   {activeBudgetCategory ? activeBudgetCategory.name : "Total"}
                 </span>
-                <span className="font-mono text-sm font-semibold text-primary">
+                <span className="tabular-nums text-sm font-semibold text-primary">
                   <AnimatedNumber
                     value={
                       activeBudgetCategory
@@ -480,7 +480,7 @@ export function ResultView({
                     }
                   />
                 </span>
-                <span className="font-mono text-[10px] text-rose-300">
+                <span className="tabular-nums text-[10px] text-rose-300">
                   {activeBudgetCategory
                     ? `${activeBudgetCategory.percentage}%`
                     : plan.budget.currency}
@@ -525,7 +525,7 @@ export function ResultView({
                           {cat.name}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 shrink-0 font-mono">
+                      <div className="flex items-center gap-3 shrink-0 tabular-nums">
                         <span className="text-secondary">
                           <AnimatedNumber value={cat.percentage} suffix="%" />
                         </span>
@@ -585,7 +585,7 @@ export function ResultView({
                   transition={MOTION_SPRING}
                 />
               </svg>
-              <span className="font-mono text-xs text-rose-200">
+              <span className="tabular-nums text-xs text-rose-200">
                 {checklistProgress}%
               </span>
             </div>

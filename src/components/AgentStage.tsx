@@ -242,7 +242,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                 <span aria-hidden="true">{check.passed ? "✓" : "!"}</span>
                 <span>{check.name}</span>
                 {!check.passed && (
-                  <span className="font-mono">({check.issueCount})</span>
+                  <span className="tabular-nums">({check.issueCount})</span>
                 )}
               </Badge>
             ))}
@@ -276,7 +276,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Audit Issues
             </h2>
-            <span className="font-mono text-xs text-muted">
+            <span className="tabular-nums text-xs text-muted">
               {trackedIssues.filter((t) => !t.resolved).length} open
             </span>
           </div>
@@ -315,7 +315,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                         >
                           {resolved ? "Resolved" : issue.severity}
                         </Badge>
-                        <span className="font-mono text-[11px] text-muted">
+                        <span className="tabular-nums text-[11px] text-muted">
                           {issue.deliverable}
                         </span>
                       </div>
@@ -340,7 +340,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary">
               Activity
             </h2>
-            <span className="font-mono text-xs text-muted">
+            <span className="tabular-nums text-xs text-muted">
               {feed.length}
             </span>
           </div>
@@ -358,7 +358,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                   transition={{ duration: 0.2, ease: MOTION_EASE }}
                   className="flex items-baseline gap-2 text-xs"
                 >
-                  <span className="font-mono text-[11px] text-muted shrink-0">
+                  <span className="tabular-nums text-[11px] text-muted shrink-0">
                     R{item.round}
                   </span>
                   <span

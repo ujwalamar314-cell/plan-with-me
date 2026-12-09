@@ -41,9 +41,9 @@ export function AppShell({
           isReturnPass={isReturnPass}
         />
 
-        {/* Minimal header: icon only, no line */}
+        {/* Minimal header: icon pinned left, no line */}
         <header className="sticky top-0 z-30">
-          <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+          <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6">
             <Logo size={36} showWordmark={false} />
             {headerAction ? <div>{headerAction}</div> : null}
           </div>

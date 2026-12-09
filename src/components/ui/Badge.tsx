@@ -12,15 +12,15 @@ export type BadgeVariant =
   | "devils_advocate";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  neutral: "bg-white/[0.06] text-white/85 border-white/15",
-  primary: "bg-[#881337]/35 text-white border-[#be185d]/45",
-  secondary: "bg-[#9f1239]/30 text-white border-[#f43f5e]/45",
-  success: "bg-[#881337]/30 text-white border-white/25",
-  warning: "bg-[#be123c]/30 text-white border-[#fb7185]/45",
-  danger: "bg-[#be123c]/35 text-white border-[#f43f5e]/55",
-  mastermind: "bg-[#881337]/35 text-white border-[#be185d]/50",
-  workhorse: "bg-[#9f1239]/35 text-white border-[#f43f5e]/50",
-  devils_advocate: "bg-[#be123c]/35 text-white border-[#fb7185]/50",
+  neutral: "text-white/75",
+  primary: "text-rose-200",
+  secondary: "text-rose-200",
+  success: "text-rose-200",
+  warning: "text-rose-300",
+  danger: "text-rose-300",
+  mastermind: "text-rose-200",
+  workhorse: "text-rose-200",
+  devils_advocate: "text-rose-300",
 };
 
 export interface BadgeProps {
@@ -36,7 +36,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-wide ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {children}
     </span>
