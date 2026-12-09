@@ -36,10 +36,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         </label>
       )}
       <div
-        className={`group flex items-center gap-2 rounded-[var(--radius-md)] border bg-white/[0.04] px-3 transition-all duration-150 focus-within:bg-white/[0.06] ${
+        className={`group flex items-center gap-2 rounded-[var(--radius-md)] border bg-[#120a1f]/75 px-3 transition-all duration-150 focus-within:bg-[#1a0f2d]/90 ${
           error
-            ? "border-rose-400/60 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(251,113,133,0.16)]"
-            : "border-white/10 hover:border-white/20 focus-within:border-indigo-400/70 focus-within:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
+            ? "border-rose-500/65 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.18)]"
+            : "border-violet-300/15 hover:border-violet-300/28 focus-within:border-violet-400/75 focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.2)]"
         }`}
       >
         {prefixSlot && (

@@ -44,7 +44,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-dvh bg-canvas text-primary antialiased selection:bg-indigo-500/30 selection:text-white">
+      <body className="min-h-dvh bg-canvas text-primary antialiased selection:bg-violet-600/35 selection:text-white">
         {children}
       </body>
     </html>

@@ -28,8 +28,20 @@ export function PlannerWorkspace() {
     }
   };
 
+  const isReturnPass = Boolean(
+    state.transitionEdge &&
+      state.transitionEdge.from === "devils_advocate" &&
+      (state.transitionEdge.to === "workhorse" ||
+        state.transitionEdge.to === "mastermind")
+  );
+
   return (
-    <AppShell>
+    <AppShell
+      activeAgent={state.activeAgent}
+      status={state.status}
+      transitionKey={state.transitionEdge?.key ?? 0}
+      isReturnPass={isReturnPass}
+    >
       <div className="flex flex-1 flex-col justify-center gap-6">
         <AnimatePresence mode="wait">
           <EventInputForm

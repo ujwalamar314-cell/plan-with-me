@@ -62,6 +62,7 @@ export const AGENT_IDENTITY: Record<
     name: string;
     role: string;
     color: string;
+    rgb: [number, number, number];
     glow: string;
     badgeBg: string;
     badgeText: string;
@@ -71,28 +72,31 @@ export const AGENT_IDENTITY: Record<
   mastermind: {
     name: "Mastermind",
     role: "Strategist",
-    color: "#818cf8",
-    glow: "rgba(129, 140, 248, 0.35)",
-    badgeBg: "bg-indigo-500/15",
-    badgeText: "text-indigo-300",
-    border: "border-indigo-400/35",
+    color: "#8b5cf6",
+    rgb: [139, 92, 246],
+    glow: "rgba(124, 58, 237, 0.4)",
+    badgeBg: "bg-violet-500/15",
+    badgeText: "text-violet-200",
+    border: "border-violet-400/40",
   },
   workhorse: {
     name: "Workhorse",
     role: "Builder",
-    color: "#22d3ee",
-    glow: "rgba(34, 211, 238, 0.35)",
-    badgeBg: "bg-cyan-500/15",
-    badgeText: "text-cyan-300",
-    border: "border-cyan-400/35",
+    color: "#e879f9",
+    rgb: [232, 121, 249],
+    glow: "rgba(217, 70, 239, 0.38)",
+    badgeBg: "bg-fuchsia-500/15",
+    badgeText: "text-fuchsia-200",
+    border: "border-fuchsia-400/40",
   },
   devils_advocate: {
     name: "Devil's Advocate",
     role: "Auditor",
-    color: "#fb7185",
-    glow: "rgba(251, 113, 133, 0.35)",
-    badgeBg: "bg-rose-500/15",
-    badgeText: "text-rose-300",
-    border: "border-rose-400/35",
+    color: "#e11d48",
+    rgb: [225, 29, 72],
+    glow: "rgba(225, 29, 72, 0.42)",
+    badgeBg: "bg-rose-600/18",
+    badgeText: "text-rose-200",
+    border: "border-rose-500/45",
   },
 };

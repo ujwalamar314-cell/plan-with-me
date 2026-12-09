@@ -17,13 +17,13 @@ import {
 import type { TrackedIssue } from "./usePlanRun";
 
 const CHART_COLORS = [
-  "#818cf8",
-  "#22d3ee",
-  "#34d399",
-  "#fbbf24",
-  "#fb7185",
+  "#8b5cf6",
+  "#e879f9",
+  "#c084fc",
+  "#e11d48",
   "#a78bfa",
-  "#38bdf8",
+  "#d946ef",
+  "#7c3aed",
 ];
 
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
@@ -251,17 +251,17 @@ export function ResultView({
               {rounds} round{rounds === 1 ? "" : "s"}
             </span>
             <span className="text-muted">·</span>
-            <span className="font-mono text-xs text-emerald-300">
+            <span className="font-mono text-xs text-violet-200">
               {issuesFixedCount} fixed
             </span>
             <span className="text-muted">·</span>
-            <span className="font-mono text-xs text-cyan-300">
+            <span className="font-mono text-xs text-fuchsia-300">
               {completedChecklistCount}/{plan.checklist.length} ready
             </span>
             {unresolvedIssues.length > 0 && (
               <>
                 <span className="text-muted">·</span>
-                <span className="font-mono text-xs text-amber-300">
+                <span className="font-mono text-xs text-rose-300">
                   {unresolvedIssues.length} unresolved
                 </span>
               </>
@@ -291,17 +291,17 @@ export function ResultView({
         </div>
 
         {unresolvedIssues.length > 0 && (
-          <ul className="mt-4 flex flex-col gap-2 border-t border-white/[0.06] pt-4">
+          <ul className="mt-4 flex flex-col gap-2 border-t border-violet-300/10 pt-4">
             {unresolvedIssues.map((issue) => (
               <li
                 key={issue.id}
-                className="flex flex-wrap items-baseline gap-2 rounded-[var(--radius-sm)] border border-amber-400/25 bg-amber-500/[0.06] px-3 py-2 text-xs"
+                className="flex flex-wrap items-baseline gap-2 rounded-[var(--radius-sm)] border border-rose-500/30 bg-rose-600/10 px-3 py-2 text-xs"
               >
-                <Badge variant="warning">{issue.severity}</Badge>
+                <Badge variant="danger">{issue.severity}</Badge>
                 <span className="font-mono text-[11px] text-muted">
                   {issue.deliverable}
                 </span>
-                <span className="text-amber-100">{issue.problem}</span>
+                <span className="text-rose-100">{issue.problem}</span>
               </li>
             ))}
           </ul>
@@ -319,7 +319,7 @@ export function ResultView({
             <Badge variant="neutral">{plan.schedule.length} slots</Badge>
           </div>
 
-          <ol className="relative flex flex-col gap-3 border-l border-white/10 pl-5 ml-2">
+          <ol className="relative flex flex-col gap-3 border-l border-violet-300/15 pl-5 ml-2">
             {plan.schedule.map((slot) => {
               const isHighlighted = linked.slots.has(slot.id);
               const isDimmed = linked.hasFocus && !isHighlighted;
@@ -337,10 +337,10 @@ export function ResultView({
                     aria-hidden="true"
                     className={`absolute -left-[26px] top-3 h-2.5 w-2.5 rounded-full border-2 transition-colors ${
                       allDone
-                        ? "border-emerald-400 bg-emerald-400"
+                        ? "border-[#d4af37] bg-violet-400"
                         : isHighlighted
-                        ? "border-cyan-300 bg-indigo-400"
-                        : "border-indigo-400 bg-[var(--bg-canvas)]"
+                        ? "border-fuchsia-300 bg-violet-500"
+                        : "border-violet-400 bg-[var(--bg-canvas)]"
                     }`}
                   />
                   <button
@@ -359,18 +359,18 @@ export function ResultView({
                     onClick={() => togglePin({ type: "slot", id: slot.id })}
                     className={`w-full text-left rounded-[var(--radius-sm)] border px-3 py-2 transition-all cursor-pointer ${
                       isHighlighted
-                        ? "border-indigo-400/55 bg-indigo-500/[0.1]"
-                        : "border-transparent hover:border-white/10 hover:bg-white/[0.03]"
+                        ? "border-violet-400/60 bg-violet-600/18 shadow-[0_0_0_1px_rgba(212,175,55,0.2)]"
+                        : "border-transparent hover:border-violet-300/15 hover:bg-violet-400/[0.06]"
                     } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-cyan-300">
+                      <span className="font-mono text-xs text-fuchsia-300">
                         {slot.startTime} – {slot.endTime}
                       </span>
                       {readiness && readiness.total > 0 && (
                         <span
                           className={`font-mono text-[10px] ${
-                            allDone ? "text-emerald-300" : "text-muted"
+                            allDone ? "text-violet-200" : "text-muted"
                           }`}
                         >
                           {readiness.done}/{readiness.total}
@@ -408,8 +408,8 @@ export function ResultView({
               <span
                 className={
                   Math.abs(remainingBudget) <= 1
-                    ? "text-emerald-300"
-                    : "text-amber-300"
+                    ? "text-violet-200"
+                    : "text-rose-300"
                 }
               >
                 ({remainingBudget >= 0 ? "+" : ""}
@@ -430,7 +430,7 @@ export function ResultView({
                   cy="72"
                   r={donutRadius}
                   fill="none"
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="rgba(167,139,250,0.1)"
                   strokeWidth="16"
                 />
                 {donutSegments.map(({ cat, color, length, offset }) => {
@@ -480,7 +480,7 @@ export function ResultView({
                     }
                   />
                 </span>
-                <span className="font-mono text-[10px] text-cyan-300">
+                <span className="font-mono text-[10px] text-fuchsia-300">
                   {activeBudgetCategory
                     ? `${activeBudgetCategory.percentage}%`
                     : plan.budget.currency}
@@ -511,8 +511,8 @@ export function ResultView({
                       onClick={() => togglePin({ type: "budget", id: cat.id })}
                       className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition-all cursor-pointer ${
                         isHighlighted
-                          ? "border-cyan-400/50 bg-cyan-500/[0.1]"
-                          : "border-white/[0.06] bg-white/[0.02] hover:border-white/20"
+                          ? "border-fuchsia-400/55 bg-fuchsia-500/12 shadow-[0_0_0_1px_rgba(212,175,55,0.18)]"
+                          : "border-violet-300/10 bg-[#120a1f]/70 hover:border-violet-300/25"
                       } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -569,7 +569,7 @@ export function ResultView({
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="rgba(255,255,255,0.08)"
+                  stroke="rgba(167,139,250,0.12)"
                   strokeWidth="4"
                 />
                 <motion.circle
@@ -577,7 +577,7 @@ export function ResultView({
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="#34d399"
+                  stroke="#a78bfa"
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
@@ -585,7 +585,7 @@ export function ResultView({
                   transition={MOTION_SPRING}
                 />
               </svg>
-              <span className="font-mono text-xs text-emerald-300">
+              <span className="font-mono text-xs text-violet-200">
                 {checklistProgress}%
               </span>
             </div>
@@ -619,18 +619,18 @@ export function ResultView({
                           onClick={() => onToggleChecklistItem(item.id)}
                           className={`flex w-full items-start gap-3 rounded-[var(--radius-md)] border px-3.5 py-2.5 text-left text-xs transition-all cursor-pointer ${
                             isHighlighted
-                              ? "border-indigo-400/60 bg-indigo-500/[0.1]"
+                              ? "border-violet-400/65 bg-violet-600/18"
                               : isDone
-                              ? "border-emerald-400/25 bg-emerald-500/[0.06]"
-                              : "border-white/[0.08] bg-white/[0.03] hover:border-white/20"
+                              ? "border-[#d4af37]/30 bg-violet-600/12"
+                              : "border-violet-300/12 bg-[#120a1f]/70 hover:border-violet-300/28"
                           } ${isDimmed ? "opacity-45" : "opacity-100"}`}
                         >
                           <span
                             aria-hidden="true"
                             className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               isDone
-                                ? "border-emerald-400 bg-emerald-400 text-slate-950"
-                                : "border-white/25 bg-transparent"
+                                ? "border-[#d4af37]/70 bg-violet-500 text-white"
+                                : "border-violet-300/30 bg-transparent"
                             }`}
                           >
                             {isDone && (

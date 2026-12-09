@@ -21,9 +21,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
     ribbonRight: `${uid}-ribbon-right`,
     ribbonTop: `${uid}-ribbon-top`,
     checkArc: `${uid}-check-arc`,
-    nodeIndigo: `${uid}-node-indigo`,
-    nodeCyan: `${uid}-node-cyan`,
-    nodeRose: `${uid}-node-rose`,
+    nodeMastermind: `${uid}-node-mastermind`,
+    nodeWorkhorse: `${uid}-node-workhorse`,
+    nodeAdvocate: `${uid}-node-advocate`,
     glassSheen: `${uid}-glass-sheen`,
     shadow: `${uid}-shadow`,
   };
@@ -62,7 +62,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
           viewBox="0 0 512 512"
           fill="none"
           aria-hidden="true"
-          className="block drop-shadow-[0_6px_16px_rgba(99,102,241,0.35)]"
+          className="block drop-shadow-[0_6px_18px_rgba(124,58,237,0.42)]"
         >
           <defs>
             <linearGradient
@@ -73,9 +73,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="480"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#1A1F36" />
-              <stop offset="52%" stopColor="#0E1120" />
-              <stop offset="100%" stopColor="#070912" />
+              <stop offset="0%" stopColor="#1E1035" />
+              <stop offset="52%" stopColor="#110820" />
+              <stop offset="100%" stopColor="#07040D" />
             </linearGradient>
             <radialGradient
               id={ids.bgGlow}
@@ -85,9 +85,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               gradientUnits="userSpaceOnUse"
               gradientTransform="translate(172 140) rotate(48) scale(340)"
             >
-              <stop offset="0%" stopColor="#6366F1" stopOpacity="0.42" />
-              <stop offset="55%" stopColor="#22D3EE" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#070912" stopOpacity="0" />
+              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.46" />
+              <stop offset="55%" stopColor="#D946EF" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#07040D" stopOpacity="0" />
             </radialGradient>
             <linearGradient
               id={ids.rim}
@@ -97,9 +97,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="480"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
-              <stop offset="45%" stopColor="#818CF8" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.28" />
+              <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.58" />
+              <stop offset="45%" stopColor="#A78BFA" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.38" />
             </linearGradient>
             <linearGradient
               id={ids.ribbonLeft}
@@ -109,9 +109,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="380"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#A5B4FC" />
-              <stop offset="55%" stopColor="#6366F1" />
-              <stop offset="100%" stopColor="#3730A3" />
+              <stop offset="0%" stopColor="#C4B5FD" />
+              <stop offset="55%" stopColor="#7C3AED" />
+              <stop offset="100%" stopColor="#4C1D95" />
             </linearGradient>
             <linearGradient
               id={ids.ribbonRight}
@@ -121,9 +121,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="380"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#67E8F9" />
-              <stop offset="55%" stopColor="#06B6D4" />
-              <stop offset="100%" stopColor="#0E7490" />
+              <stop offset="0%" stopColor="#F5D0FE" />
+              <stop offset="55%" stopColor="#D946EF" />
+              <stop offset="100%" stopColor="#86198F" />
             </linearGradient>
             <linearGradient
               id={ids.ribbonTop}
@@ -133,9 +133,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="154"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#818CF8" />
-              <stop offset="50%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#22D3EE" />
+              <stop offset="0%" stopColor="#8B5CF6" />
+              <stop offset="50%" stopColor="#C084FC" />
+              <stop offset="100%" stopColor="#E879F9" />
             </linearGradient>
             <linearGradient
               id={ids.checkArc}
@@ -145,23 +145,23 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="196"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#A5F3FC" />
+              <stop offset="0%" stopColor="#F5F2FA" />
+              <stop offset="100%" stopColor="#DDD6FE" />
             </linearGradient>
-            <radialGradient id={ids.nodeIndigo} cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#E0E7FF" />
-              <stop offset="45%" stopColor="#818CF8" />
-              <stop offset="100%" stopColor="#4338CA" />
+            <radialGradient id={ids.nodeMastermind} cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#EDE9FE" />
+              <stop offset="45%" stopColor="#8B5CF6" />
+              <stop offset="100%" stopColor="#5B21B6" />
             </radialGradient>
-            <radialGradient id={ids.nodeCyan} cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#ECFEFF" />
-              <stop offset="45%" stopColor="#22D3EE" />
-              <stop offset="100%" stopColor="#0E7490" />
+            <radialGradient id={ids.nodeWorkhorse} cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FAE8FF" />
+              <stop offset="45%" stopColor="#E879F9" />
+              <stop offset="100%" stopColor="#A21CAF" />
             </radialGradient>
-            <radialGradient id={ids.nodeRose} cx="35%" cy="30%" r="70%">
+            <radialGradient id={ids.nodeAdvocate} cx="35%" cy="30%" r="70%">
               <stop offset="0%" stopColor="#FFE4E6" />
-              <stop offset="45%" stopColor="#FB7185" />
-              <stop offset="100%" stopColor="#BE123C" />
+              <stop offset="45%" stopColor="#E11D48" />
+              <stop offset="100%" stopColor="#881337" />
             </radialGradient>
             <linearGradient
               id={ids.glassSheen}
@@ -171,7 +171,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               y2="280"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
             </linearGradient>
             <filter
@@ -187,8 +187,8 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
                 dx="0"
                 dy="18"
                 stdDeviation="16"
-                floodColor="#02040A"
-                floodOpacity="0.72"
+                floodColor="#04010A"
+                floodOpacity="0.78"
               />
             </filter>
           </defs>
@@ -245,7 +245,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
             <path
               d="M164 156L348 156"
               stroke="#FFFFFF"
-              strokeOpacity="0.34"
+              strokeOpacity="0.32"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -260,11 +260,11 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               cx="256"
               cy="236"
               r="54"
-              fill="#0B0F1E"
-              fillOpacity="0.78"
-              stroke="#FFFFFF"
-              strokeOpacity="0.16"
-              strokeWidth="3"
+              fill="#0B0516"
+              fillOpacity="0.82"
+              stroke="#D4AF37"
+              strokeOpacity="0.28"
+              strokeWidth="2.5"
             />
             <path
               d="M232 237L249 254L284 217"
@@ -273,7 +273,12 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="148" cy="164" r="36" fill={`url(#${ids.nodeIndigo})`} />
+            <circle
+              cx="148"
+              cy="164"
+              r="36"
+              fill={`url(#${ids.nodeMastermind})`}
+            />
             <ellipse
               cx="138"
               cy="152"
@@ -281,9 +286,14 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               ry="8"
               transform="rotate(-25 138 152)"
               fill="#FFFFFF"
-              fillOpacity="0.52"
+              fillOpacity="0.48"
             />
-            <circle cx="364" cy="164" r="36" fill={`url(#${ids.nodeCyan})`} />
+            <circle
+              cx="364"
+              cy="164"
+              r="36"
+              fill={`url(#${ids.nodeWorkhorse})`}
+            />
             <ellipse
               cx="354"
               cy="152"
@@ -291,9 +301,14 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               ry="8"
               transform="rotate(-25 354 152)"
               fill="#FFFFFF"
-              fillOpacity="0.55"
+              fillOpacity="0.5"
             />
-            <circle cx="256" cy="362" r="36" fill={`url(#${ids.nodeRose})`} />
+            <circle
+              cx="256"
+              cy="362"
+              r="36"
+              fill={`url(#${ids.nodeAdvocate})`}
+            />
             <ellipse
               cx="246"
               cy="350"
@@ -301,7 +316,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
               ry="8"
               transform="rotate(-25 246 350)"
               fill="#FFFFFF"
-              fillOpacity="0.48"
+              fillOpacity="0.45"
             />
           </g>
         </svg>
@@ -309,7 +324,7 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
         {!prefersReducedMotion && (
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[24%] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-[24%] bg-gradient-to-r from-transparent via-violet-200/25 to-transparent opacity-0 group-hover:opacity-100"
             initial={false}
             transition={{ duration: 0.45, ease: MOTION_EASE }}
           />
@@ -319,9 +334,9 @@ export function Logo({ size = 36, showWordmark = true }: LogoProps) {
       {showWordmark && (
         <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-primary">
           plan
-          <span className="text-indigo-400">-</span>
+          <span className="text-violet-400">-</span>
           with
-          <span className="text-cyan-400">-</span>
+          <span className="text-fuchsia-400">-</span>
           me
         </span>
       )}

@@ -2,35 +2,47 @@
 
 import type { ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
+import type { AgentName } from "@/lib/schemas";
+import { LivingBackground } from "./LivingBackground";
 import { Logo } from "./Logo";
+import type { RunStatus } from "./usePlanRun";
 
 export interface AppShellProps {
   children: ReactNode;
   headerAction?: ReactNode;
+  activeAgent?: AgentName | null;
+  status?: RunStatus;
+  transitionKey?: number;
+  isReturnPass?: boolean;
 }
 
-export function AppShell({ children, headerAction }: AppShellProps) {
+export function AppShell({
+  children,
+  headerAction,
+  activeAgent = null,
+  status = "idle",
+  transitionKey = 0,
+  isReturnPass = false,
+}: AppShellProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-dvh flex flex-col overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-indigo-600 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[#6d28d9] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
         >
           Skip to content
         </a>
-        {/* Subtle ambient background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        >
-          <div className="ambient-orb-a absolute -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-indigo-600/[0.14] blur-[120px]" />
-          <div className="ambient-orb-b absolute -bottom-44 -right-28 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.11] blur-[120px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.03),transparent_55%)]" />
-        </div>
 
-        {/* Minimal header */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[var(--bg-canvas)]/75 backdrop-blur-xl">
+        <LivingBackground
+          activeAgent={activeAgent}
+          status={status}
+          transitionKey={transitionKey}
+          isReturnPass={isReturnPass}
+        />
+
+        {/* Minimal royal header */}
+        <header className="sticky top-0 z-30 border-b border-violet-300/12 bg-[#07040d]/72 backdrop-blur-xl">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
             <Logo size={36} showWordmark />
             {headerAction ? <div>{headerAction}</div> : null}

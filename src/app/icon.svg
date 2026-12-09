@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
     <linearGradient id="bg-base" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1A1F36" />
-      <stop offset="52%" stop-color="#0E1120" />
-      <stop offset="100%" stop-color="#070912" />
+      <stop offset="0%" stop-color="#1E1035" />
+      <stop offset="52%" stop-color="#110820" />
+      <stop offset="100%" stop-color="#07040D" />
     </linearGradient>
     <linearGradient id="rim" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.4" />
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.35" />
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.45" />
     </linearGradient>
     <linearGradient id="ribbon-left" x1="128" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#A5B4FC" />
-      <stop offset="100%" stop-color="#4F46E5" />
+      <stop offset="0%" stop-color="#C4B5FD" />
+      <stop offset="100%" stop-color="#6D28D9" />
     </linearGradient>
     <linearGradient id="ribbon-right" x1="384" y1="146" x2="256" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#67E8F9" />
-      <stop offset="100%" stop-color="#0891B2" />
+      <stop offset="0%" stop-color="#F5D0FE" />
+      <stop offset="100%" stop-color="#C026D3" />
     </linearGradient>
     <linearGradient id="ribbon-top" x1="136" y1="154" x2="376" y2="154" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#818CF8" />
-      <stop offset="100%" stop-color="#22D3EE" />
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#E879F9" />
     </linearGradient>
-    <radialGradient id="node-indigo" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#E0E7FF" />
-      <stop offset="50%" stop-color="#818CF8" />
-      <stop offset="100%" stop-color="#4338CA" />
+    <radialGradient id="node-mastermind" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#EDE9FE" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#5B21B6" />
     </radialGradient>
-    <radialGradient id="node-cyan" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#ECFEFF" />
-      <stop offset="50%" stop-color="#22D3EE" />
-      <stop offset="100%" stop-color="#0E7490" />
+    <radialGradient id="node-workhorse" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FAE8FF" />
+      <stop offset="50%" stop-color="#E879F9" />
+      <stop offset="100%" stop-color="#A21CAF" />
     </radialGradient>
-    <radialGradient id="node-rose" cx="35%" cy="30%" r="70%">
+    <radialGradient id="node-advocate" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#FFE4E6" />
-      <stop offset="50%" stop-color="#FB7185" />
-      <stop offset="100%" stop-color="#BE123C" />
+      <stop offset="50%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#881337" />
     </radialGradient>
   </defs>
 
@@ -42,9 +42,9 @@
   <path d="M144 162L368 162" stroke="url(#ribbon-top)" stroke-width="34" stroke-linecap="round" />
   <path d="M144 162L256 366" stroke="url(#ribbon-left)" stroke-width="34" stroke-linecap="round" />
   <path d="M368 162L256 366" stroke="url(#ribbon-right)" stroke-width="34" stroke-linecap="round" />
-  <circle cx="256" cy="236" r="62" fill="#0B0F1E" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6" />
-  <path d="M228 237L248 257L288 215" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="144" cy="162" r="42" fill="url(#node-indigo)" />
-  <circle cx="368" cy="162" r="42" fill="url(#node-cyan)" />
-  <circle cx="256" cy="366" r="42" fill="url(#node-rose)" />
+  <circle cx="256" cy="236" r="62" fill="#0B0516" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="5" />
+  <path d="M228 237L248 257L288 215" stroke="#F5F2FA" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="144" cy="162" r="42" fill="url(#node-mastermind)" />
+  <circle cx="368" cy="162" r="42" fill="url(#node-workhorse)" />
+  <circle cx="256" cy="366" r="42" fill="url(#node-advocate)" />
 </svg>

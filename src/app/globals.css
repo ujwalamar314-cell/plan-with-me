@@ -3,33 +3,36 @@
 :root {
   color-scheme: dark;
 
-  /* Surface & background tokens */
-  --bg-canvas: #07080d;
-  --bg-surface: rgba(15, 18, 28, 0.74);
-  --bg-surface-elevated: rgba(22, 26, 40, 0.88);
-  --bg-surface-hover: rgba(30, 35, 54, 0.9);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Royal dark-violet & near-black surface tokens */
+  --bg-canvas: #07040d;
+  --bg-surface: rgba(18, 10, 31, 0.78);
+  --bg-surface-elevated: rgba(26, 15, 45, 0.88);
+  --bg-surface-hover: rgba(36, 20, 62, 0.92);
+  --border-subtle: rgba(167, 139, 250, 0.13);
+  --border-strong: rgba(167, 139, 250, 0.26);
 
-  /* Text tokens */
-  --text-primary: #f4f6fb;
-  --text-secondary: #a1a9c0;
-  --text-muted: #6c748d;
+  /* High-contrast text tokens */
+  --text-primary: #f5f2fa;
+  --text-secondary: #cbbde2;
+  --text-muted: #9380b0;
 
-  /* Brand & accent tokens */
-  --accent-primary: #6366f1;
-  --accent-primary-glow: rgba(99, 102, 241, 0.28);
-  --accent-secondary: #22d3ee;
-  --accent-secondary-glow: rgba(34, 211, 238, 0.22);
+  /* Royal purple & orchid accents + sparing muted gold */
+  --accent-primary: #7c3aed;
+  --accent-primary-deep: #6d28d9;
+  --accent-primary-glow: rgba(124, 58, 237, 0.32);
+  --accent-secondary: #a78bfa;
+  --accent-secondary-glow: rgba(167, 139, 250, 0.22);
+  --accent-gold: #d4af37;
+  --accent-gold-hairline: rgba(212, 175, 55, 0.42);
 
   /* Agent identity tokens */
-  --agent-mastermind: #818cf8;
-  --agent-workhorse: #22d3ee;
-  --agent-advocate: #fb7185;
+  --agent-mastermind: #8b5cf6;
+  --agent-workhorse: #e879f9;
+  --agent-advocate: #e11d48;
 
   /* Semantic tokens */
-  --status-success: #34d399;
-  --status-warning: #fbbf24;
+  --status-success: #a78bfa;
+  --status-warning: #e879f9;
   --status-danger: #fb7185;
 
   /* Radius & shadow tokens */
@@ -38,9 +41,9 @@
   --radius-lg: 1rem;
   --radius-xl: 1.375rem;
 
-  --shadow-surface: 0 12px 36px -12px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  --shadow-glow: 0 0 28px -6px var(--accent-primary-glow);
+  --shadow-surface: 0 16px 44px -14px rgba(3, 1, 8, 0.82),
+    inset 0 1px 0 0 rgba(167, 139, 250, 0.09);
+  --shadow-glow: 0 0 32px -6px var(--accent-primary-glow);
 
   /* Motion tokens */
   --duration-fast: 150ms;
@@ -75,46 +78,31 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle ambient background orbs (compositor-only transforms) */
-@keyframes ambient-drift-a {
+/* Deep violet background gradient field (compositor-only drift) */
+@keyframes violet-field-drift {
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(4%, 3%, 0) scale(1.06);
+    transform: translate3d(3%, 2.5%, 0) scale(1.05);
   }
 }
 
-@keyframes ambient-drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-4%, -3%, 0) scale(1.05);
-  }
-}
-
-.ambient-orb-a,
-.ambient-orb-b {
+.violet-field-orb {
   pointer-events: none;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ambient-orb-a {
-    animation: ambient-drift-a 22s ease-in-out infinite;
-  }
-
-  .ambient-orb-b {
-    animation: ambient-drift-b 26s ease-in-out infinite;
+  .violet-field-orb {
+    animation: violet-field-drift 24s ease-in-out infinite;
   }
 }
 
-/* Accessible focus ring */
+/* Accessible focus ring with subtle royal gold hairline */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-secondary);
+  outline: 1.5px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
@@ -129,10 +117,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(167, 139, 250, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(167, 139, 250, 0.34);
 }

@@ -201,7 +201,7 @@ export function EventInputForm({
             <span className="font-mono text-xs text-secondary">
               {submittedInput.date}
             </span>
-            <span className="font-mono text-xs text-cyan-300">
+            <span className="font-mono text-xs text-fuchsia-300">
               {submittedInput.budget.toLocaleString()} {submittedInput.currency}
             </span>
             <span className="font-mono text-xs text-secondary">
@@ -264,8 +264,8 @@ export function EventInputForm({
                     }}
                     className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       active
-                        ? "border-indigo-400/60 bg-indigo-500/20 text-indigo-200"
-                        : "border-white/10 bg-white/[0.04] text-secondary hover:border-white/20 hover:text-primary"
+                        ? "border-violet-400/65 bg-violet-600/25 text-violet-100 shadow-[0_0_0_1px_rgba(212,175,55,0.22)]"
+                        : "border-violet-300/15 bg-[#120a1f]/75 text-secondary hover:border-violet-300/30 hover:text-primary"
                     }`}
                   >
                     {chip}
@@ -299,10 +299,10 @@ export function EventInputForm({
                 Guests
               </label>
               <div
-                className={`flex items-center rounded-[var(--radius-md)] border bg-white/[0.04] transition-all duration-150 focus-within:bg-white/[0.06] ${
+                className={`flex items-center rounded-[var(--radius-md)] border bg-[#120a1f]/75 transition-all duration-150 focus-within:bg-[#1a0f2d]/90 ${
                   touched.guests && fieldErrors.guests
-                    ? "border-rose-400/60 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(251,113,133,0.16)]"
-                    : "border-white/10 hover:border-white/20 focus-within:border-indigo-400/70 focus-within:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
+                    ? "border-rose-500/65 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.18)]"
+                    : "border-violet-300/15 hover:border-violet-300/28 focus-within:border-violet-400/75 focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.2)]"
                 }`}
               >
                 <button
@@ -366,10 +366,10 @@ export function EventInputForm({
               Total budget
             </label>
             <div
-              className={`flex items-center rounded-[var(--radius-md)] border bg-white/[0.04] pl-3 transition-all duration-150 focus-within:bg-white/[0.06] ${
+              className={`flex items-center rounded-[var(--radius-md)] border bg-[#120a1f]/75 pl-3 transition-all duration-150 focus-within:bg-[#1a0f2d]/90 ${
                 touched.budget && fieldErrors.budget
-                  ? "border-rose-400/60 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(251,113,133,0.16)]"
-                  : "border-white/10 hover:border-white/20 focus-within:border-indigo-400/70 focus-within:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
+                  ? "border-rose-500/65 focus-within:border-rose-400 focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.18)]"
+                  : "border-violet-300/15 hover:border-violet-300/28 focus-within:border-violet-400/75 focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.2)]"
               }`}
             >
               <input
@@ -400,13 +400,13 @@ export function EventInputForm({
                   setSelectedCurrency(e.target.value);
                   markTouched("currency");
                 }}
-                className="h-11 rounded-r-[var(--radius-md)] border-l border-white/10 bg-white/[0.03] px-3 font-mono text-xs font-medium text-cyan-300 focus:outline-none cursor-pointer"
+                className="h-11 rounded-r-[var(--radius-md)] border-l border-violet-300/15 bg-[#1a0f2d]/70 px-3 font-mono text-xs font-medium text-violet-200 focus:outline-none cursor-pointer"
               >
                 {CURRENCIES.map((code) => (
                   <option
                     key={code}
                     value={code}
-                    className="bg-[#0e1120] text-primary"
+                    className="bg-[#120a1f] text-primary"
                   >
                     {code}
                   </option>

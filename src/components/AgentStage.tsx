@@ -93,7 +93,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
     >
       {/* Top status bar */}
       <Card tone="elevated" className="p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-violet-300/10">
           <div className="flex items-center gap-2.5">
             <Badge variant={status === "completed" ? "success" : "primary"}>
               {currentRound > 0 ? `Round ${currentRound}` : "Initializing"}
@@ -155,8 +155,8 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                     }}
                     className={`relative z-10 flex w-full items-center gap-3 rounded-[var(--radius-lg)] border p-4 transition-colors duration-200 ${
                       isActive
-                        ? "bg-white/[0.07]"
-                        : "border-white/10 bg-white/[0.03]"
+                        ? "bg-[#24143e]/80"
+                        : "border-violet-300/12 bg-[#120a1f]/75"
                     }`}
                   >
                     <IconWrapper tone={agent} size="md">
@@ -188,7 +188,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                       aria-hidden="true"
                       className="hidden md:flex absolute -right-6 top-1/2 -translate-y-1/2 w-6 items-center justify-center z-0"
                     >
-                      <div className="h-[2px] w-full bg-white/10 relative overflow-hidden rounded-full">
+                      <div className="h-[2px] w-full bg-violet-300/15 relative overflow-hidden rounded-full">
                         {isForwardPass &&
                           transitionEdge?.from === agent &&
                           !prefersReducedMotion && (
@@ -218,7 +218,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.25, ease: MOTION_EASE }}
-                className="mt-3 flex items-center justify-center gap-2 text-xs text-amber-300"
+                className="mt-3 flex items-center justify-center gap-2 text-xs text-rose-300"
               >
                 <span aria-hidden="true">↺</span>
                 <span>
@@ -232,7 +232,7 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
 
         {/* Validator live indicators */}
         {validatorChecks.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.06]">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-violet-300/10">
             <span className="text-xs text-muted mr-1">Checks</span>
             {validatorChecks.map((check) => (
               <Badge
@@ -300,8 +300,8 @@ export function AgentStage({ state, onStop, onRetry }: AgentStageProps) {
                     transition={{ duration: 0.22, ease: MOTION_EASE }}
                     className={`rounded-[var(--radius-md)] border px-3 py-2.5 text-xs transition-colors ${
                       resolved
-                        ? "border-emerald-400/25 bg-emerald-500/[0.06]"
-                        : "border-white/10 bg-white/[0.03]"
+                        ? "border-[#d4af37]/30 bg-violet-600/10"
+                        : "border-violet-300/12 bg-[#120a1f]/75"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
